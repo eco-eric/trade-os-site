@@ -71,9 +71,10 @@ nav.chapters a[aria-current="page"]{background:var(--ink);color:var(--mustard);}
 .mark{position:absolute;top:-9px;left:50%;margin-left:-4px;opacity:0;font-size:13px;color:var(--coral);}
 nav.chapters a:hover .mark,nav.chapters a:focus-visible .mark{opacity:1;}
 
-/* ── page switching ────────────────────────── */
-.page{display:none;}
-.page.active{display:block;}
+/* ── global print rules ────────────────────── */
+*,*::before,*::after{border-radius:0 !important;}
+nav.chapters a{min-height:44px;display:flex;align-items:center;}
+
 
 /* ── chapter card ──────────────────────────── */
 .card{
