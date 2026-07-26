@@ -31,7 +31,7 @@ function Apply() {
           <div className="formbox">
             <div className="field">
               <label htmlFor="f1" className="util">Name &amp; Company</label>
-              <input id="f1" type="text" autocomplete="organization" />
+              <input id="f1" type="text" autoComplete="organization" />
             </div>
             <div className="field">
               <label htmlFor="f2" className="util">City &amp; State You Serve</label>
@@ -39,11 +39,11 @@ function Apply() {
             </div>
             <div className="field">
               <label htmlFor="f3" className="util">Phone</label>
-              <input id="f3" type="tel" autocomplete="tel" />
+              <input id="f3" type="tel" autoComplete="tel" />
             </div>
             <div className="field">
               <label htmlFor="f4" className="util">What Share Of Your Work Is Ductless Or Variable-Speed?</label>
-              <select id="f4">
+              <select id="f4" defaultValue="Select one">
                 <option>Select one</option>
                 <option>It's most of what we do</option>
                 <option>A good portion, and growing</option>
@@ -53,7 +53,7 @@ function Apply() {
             </div>
             <div className="field">
               <label htmlFor="f5" className="util">Typical Install Ticket</label>
-              <select id="f5">
+              <select id="f5" defaultValue="Select one">
                 <option>Select one</option>
                 <option>Under $8,000</option>
                 <option>$8,000–15,000</option>
