@@ -12,25 +12,65 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const CHAPTERS = [
+  { to: "/", label: "Home" },
+  { to: "/proof", label: "The Proof" },
+  { to: "/included", label: "What's Included" },
+  { to: "/who", label: "Who It's For" },
+  { to: "/apply", label: "Apply" },
+] as const;
+
+function Plate() {
+  return (
+    <header className="plate">
+      <div className="plate-inner">
+        <Link className="display wordmark" to="/">
+          TRADE<em>&nbsp;·&nbsp;</em>OS
+        </Link>
+        <nav className="chapters util" aria-label="Sections">
+          {CHAPTERS.map((c) => (
+            <Link
+              key={c.to}
+              to={c.to}
+              activeOptions={{ exact: c.to === "/" }}
+              activeProps={{ "aria-current": "page" }}
+            >
+              {c.label}
+              <span className="mark">✦</span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Colophon() {
+  return (
+    <footer>
+      <p className="display fm">TRADE&nbsp;·&nbsp;OS</p>
+      <p className="util">For mini split &amp; variable-speed contractors</p>
+      <p className="util">Proven at Truficient · Dallas–Fort Worth · Tenant No. 1</p>
+    </footer>
+  );
+}
+
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+    <main>
+      <div className="wrap">
+        <div className="card">
+          <span className="util no">Missing Reel</span>
+          <h2 className="display">Page Not Found</h2>
+          <p className="sub">That chapter isn't in this print.</p>
+        </div>
+        <div style={{ textAlign: "center" }}>
+          <Link className="btn" to="/">
+            Back To The Front
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -42,33 +82,27 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+    <main>
+      <div className="wrap">
+        <div className="card">
+          <span className="util no">Projector Jam</span>
+          <h2 className="display">This Page Didn't Load</h2>
+          <p className="sub">Something went wrong on our end.</p>
+        </div>
+        <div style={{ textAlign: "center" }}>
           <button
+            type="button"
+            className="btn btn--coral"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Try Again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -77,20 +111,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Trade OS — For Mini Split & Variable-Speed Contractors" },
+      {
+        name: "description",
+        content:
+          "One system for your website, search rankings, CRM, jobs, and follow-up. Built by a contractor who runs his own company on it. Limited markets.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Jost:wght@700&family=Courier+Prime:wght@700&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -119,8 +156,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <Plate />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <Colophon />
     </QueryClientProvider>
   );
 }
