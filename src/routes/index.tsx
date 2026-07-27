@@ -3,6 +3,8 @@ import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Ornament } from "@/components/trade/Ornament";
 import { Button } from "@/components/trade/Button";
 import { Band } from "@/components/trade/Band";
+import { VideoSlot } from "@/components/trade/VideoSlot";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -176,16 +178,12 @@ function Home() {
         </div>
       
         <div className="wrap">
-          <div className="reel">
-            <div className="reel-screen">
-              <div className="play" aria-hidden="true"></div>
-              <div className="slate">
-                <b>Reel One — Who This Is And Isn't For</b>
-                <span className="util runtime">Runtime 1:30</span>
-              </div>
-            </div>
-            <div className="reel-strip util">Embed: the lead video</div>
-          </div>
+          <VideoSlot
+            title={<>Reel One &mdash; Who This Is And Isn&rsquo;t For</>}
+            runtime={<>Runtime 1:30</>}
+            strip={<>Embed: the lead video</>}
+          />
+
           <p className="reel-note">Thumbnail: Eric on camera, plain text overlay — “If you win on price, this isn't for you.”</p>
       
           <ChapterCard eyebrow={<>In Brief</>} title={<>The Shorts</>} subtitle={<>Two minutes each. Watch whichever applies to you.</>} />
