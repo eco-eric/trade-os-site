@@ -335,3 +335,24 @@ footer .fm{font-size:16px;color:var(--mustard);}
 body{display:flex;flex-direction:column;min-height:100vh;}
 body > main{flex:1 0 auto;padding-bottom:40px;}
 footer{flex-shrink:0;}
+
+/* ── market availability ───────────────────── */
+.avail{border:var(--rule) solid var(--ink);background:var(--cream);max-width:640px;margin:0 auto 26px;}
+.avail-head{background:var(--ink);color:var(--mustard);padding:11px 12px;text-align:center;}
+.avail-policy{padding:18px 18px 6px;}
+.avail-policy p{margin:0 0 14px;font-size:16.5px;line-height:1.6;}
+.avail-list{padding:8px 16px 12px;}
+.avail-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px dotted var(--ink);padding:12px 0;font-size:16px;}
+.avail-row:last-child{border-bottom:0;}
+.st{font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.09em;font-size:13px;border:2px solid var(--ink);padding:5px 9px;white-space:nowrap;}
+.st-open{background:var(--teal);}
+.st-wait{background:var(--mustard);}
+.st-closed{background:var(--coral);color:var(--cream);}
+.avail-foot{background:var(--mint);border-top:var(--rule) solid var(--ink);padding:11px 12px;text-align:center;}
+
+.firstmover{list-style:none;margin:0 0 14px;padding:0;}
+.firstmover li{border-top:2px dotted var(--ink);padding:11px 0;font-size:16px;line-height:1.55;}
+.firstmover li b{
+  display:block;font-family:"Jost",sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;font-size:14px;margin-bottom:4px;color:var(--teal-deep);
+}
