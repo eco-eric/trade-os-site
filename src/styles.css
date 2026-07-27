@@ -129,10 +129,9 @@ nav.chapters a{min-height:44px;display:flex;align-items:center;}
 .short:nth-child(5) .short-screen{background:var(--cream-2);}
 .short-screen .label{
   font-family:"Jost",sans-serif;font-weight:700;text-transform:uppercase;
-  letter-spacing:.09em;font-size:19px;line-height:1.15;color:var(--cream);
-  text-shadow:3px 3px 0 var(--ink);text-align:center;
+  letter-spacing:.09em;font-size:19px;line-height:1.15;color:var(--ink);
+  text-align:center;
 }
-.short:nth-child(2) .label,.short:nth-child(5) .label{color:var(--mustard);}
 .short-play{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);}
 .short-cap{padding:14px 12px;text-align:center;font-size:15px;font-style:italic;line-height:1.5;}
 
@@ -166,7 +165,7 @@ nav.chapters a{min-height:44px;display:flex;align-items:center;}
 .exhibit .tag{display:block;color:var(--teal-deep);margin-bottom:7px;}
 .exhibit.wide .tag{color:var(--ink);}
 .exhibit .fig{font-family:"Jost",sans-serif;font-weight:700;font-size:28px;display:block;letter-spacing:.02em;}
-.exhibit.wide .fig{font-size:38px;color:var(--cream);text-shadow:3px 3px 0 var(--ink);}
+.exhibit.wide .fig{font-size:38px;color:var(--ink);}
 .exhibit p{margin:9px 0 0;font-size:15px;line-height:1.5;}
 
 /* ── dossier ───────────────────────────────── */
@@ -193,7 +192,7 @@ nav.chapters a{min-height:44px;display:flex;align-items:center;}
 .col{border:var(--rule) solid var(--ink);background:var(--cream);}
 .col-head{padding:13px;text-align:center;border-bottom:var(--rule) solid var(--ink);}
 .col.yes .col-head{background:var(--teal);}
-.col.no .col-head{background:var(--coral);color:var(--cream);}
+.col.no .col-head{background:var(--coral);color:var(--ink);}
 .col.plain .col-head{background:var(--mint);}
 .col ul{list-style:none;margin:0;padding:6px 16px 14px;}
 .col li{border-bottom:2px dotted var(--ink);padding:11px 0;font-size:16px;line-height:1.55;}
@@ -280,7 +279,7 @@ footer .fm{font-size:16px;color:var(--mustard);}
 .b1{background:var(--teal);}
 .b2{background:var(--mustard);}
 .b3{background:var(--coral);}
-.b3 b{color:var(--cream);}
+.b3 b{color:var(--ink);}
 .b4{background:var(--mint);}
 
 /* ── lead comparison ───────────────────────── */
