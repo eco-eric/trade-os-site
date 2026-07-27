@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Button } from "@/components/trade/Button";
+import { Band } from "@/components/trade/Band";
 
 export const Route = createFileRoute("/included")({
   head: () => ({
@@ -46,7 +47,7 @@ function Included() {
           </div>
         </div>
       
-        <section className="band band--mint">
+        <Band variant="mint">
           <div className="wrap">
             <ChapterCard eyebrow={<>Line By Line</>} title={<>The System Itself</>} />
       
@@ -94,7 +95,7 @@ function Included() {
               </div>
             </div>
           </div>
-        </section>
+        </Band>
       
         <div className="wrap">
           <div className="pull" style={{ marginTop: "36px" }}>Comparable coverage, assembled: $5,000–9,000 a month.<br />This is a fraction of that, in one bill.</div>

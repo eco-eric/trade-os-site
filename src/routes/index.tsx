@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Ornament } from "@/components/trade/Ornament";
 import { Button } from "@/components/trade/Button";
+import { Band } from "@/components/trade/Band";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +66,7 @@ function Home() {
           <Ornament />
         </div>
       
-        <section className="band band--cream">
+        <Band variant="cream-2">
           <div className="wrap">
             <ChapterCard eyebrow={<>The Numbers</>} title={<>One Company. One Quarter.</>} subtitle={<>My own HVAC company, running this system. Not a case study I bought.</>} />
       
@@ -110,7 +111,7 @@ function Home() {
             </div>
             <p className="reel-note">Two of these are real jobs. Fill the rest from your own pipeline before this goes live.</p>
           </div>
-        </section>
+        </Band>
       
         <div className="wrap">
           <ChapterCard eyebrow={<>The Secret Sauce</>} title={<>Two Kinds Of Lead</>} subtitle={<>They cost about the same to generate. They are not worth the same.</>} />
