@@ -168,7 +168,7 @@ nav.chapters a{min-height:44px;display:flex;align-items:center;}
 .exhibit .tag{display:block;color:var(--teal-deep);margin-bottom:7px;}
 .exhibit.wide .tag{color:var(--ink);}
 .exhibit .fig{font-family:"Jost",sans-serif;font-weight:700;font-size:28px;display:block;letter-spacing:.02em;}
-.exhibit.wide .fig{font-size:38px;color:var(--ink);}
+.exhibit.wide .fig{font-size:38px;color:var(--cream);text-shadow:4px 4px 0 var(--ink);}
 .exhibit p{margin:9px 0 0;font-size:15px;line-height:1.5;}
 
 /* ── dossier ───────────────────────────────── */

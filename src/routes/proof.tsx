@@ -3,6 +3,7 @@ import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Ornament } from "@/components/trade/Ornament";
 import { Button } from "@/components/trade/Button";
 import { Band } from "@/components/trade/Band";
+import { VideoSlot } from "@/components/trade/VideoSlot";
 
 export const Route = createFileRoute("/proof")({
   head: () => ({
@@ -47,16 +48,12 @@ function Proof() {
             </div>
           </div>
       
-          <div className="reel">
-            <div className="reel-screen">
-              <div className="play" aria-hidden="true"></div>
-              <div className="slate">
-                <b>Reel Two — Inside My Search Console</b>
-                <span className="util runtime">Runtime 4:00</span>
-              </div>
-            </div>
-            <div className="reel-strip util">Embed: unedited screen recording</div>
-          </div>
+          <VideoSlot
+            title={<>Reel Two — Inside My Search Console</>}
+            runtime={<>Runtime 4:00</>}
+            strip={<>Embed: unedited screen recording</>}
+          />
+
           <p className="reel-note">Live in the account. Change the dates, sort the columns, filter the queries. This is the one that can't be faked.</p>
       
           <div className="block">
@@ -115,16 +112,12 @@ function Proof() {
         <div className="wrap">
           <ChapterCard eyebrow={<>Newer Evidence</>} title={<>What The AI Says About You</>} subtitle={<>A growing number of your customers ask a machine first.</>} />
       
-          <div className="reel">
-            <div className="reel-screen">
-              <div className="play" aria-hidden="true"></div>
-              <div className="slate">
-                <b>Reel Three — Asking Three AIs, Logged Out</b>
-                <span className="util runtime">Runtime 3:00</span>
-              </div>
-            </div>
-            <div className="reel-strip util">Embed: ChatGPT · Gemini · Perplexity, same question</div>
-          </div>
+          <VideoSlot
+            title={<>Reel Three — Asking Three AIs, Logged Out</>}
+            runtime={<>Runtime 3:00</>}
+            strip={<>Embed: ChatGPT · Gemini · Perplexity, same question</>}
+          />
+
           <p className="reel-note">Recorded in a private window, signed out, from a Dallas connection. Also run from out of state, as someone shopping for a parent.</p>
       
           <div className="block">
