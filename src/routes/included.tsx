@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChapterCard } from "@/components/trade/ChapterCard";
+import { Button } from "@/components/trade/Button";
 
 export const Route = createFileRoute("/included")({
   head: () => ({
@@ -18,11 +20,7 @@ function Included() {
   return (
     <main>
       <div className="wrap">
-          <div className="card">
-            <span className="util no">The Inventory</span>
-            <h2 className="display">What's Included</h2>
-            <p className="sub">And what it costs to assemble the same thing yourself.</p>
-          </div>
+          <ChapterCard eyebrow={<>The Inventory</>} title={<>What's Included</>} subtitle={<>And what it costs to assemble the same thing yourself.</>} />
       
           <div className="block">
             <p>Everything below is one system, one bill, one person to call. Priced separately by seven different vendors, here's what the same coverage runs — using ordinary market rates, not inflated ones.</p>
@@ -50,10 +48,7 @@ function Included() {
       
         <section className="band band--mint">
           <div className="wrap">
-            <div className="card">
-              <span className="util no">Line By Line</span>
-              <h2 className="display">The System Itself</h2>
-            </div>
+            <ChapterCard eyebrow={<>Line By Line</>} title={<>The System Itself</>} />
       
             <div className="sorter" style={{ gridTemplateColumns: "1fr" }}>
               <div className="col plain">
@@ -106,7 +101,7 @@ function Included() {
       
           <div className="block">
             <p style={{ textAlign: "center" }}>Exact investment depends on your market and what you already have in place. I'll give you the number on the call — it's one page, in writing, including what it becomes after year one. No surprises at renewal.</p>
-            <div style={{ textAlign: "center" }}><Link className="btn" to="/who">Am I The Right Contractor?</Link></div>
+            <div style={{ textAlign: "center" }}><Button to="/who">Am I The Right Contractor?</Button></div>
           </div>
         </div>
     </main>

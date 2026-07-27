@@ -42,7 +42,6 @@ img{max-width:100%;display:block;}
 
 .wrap{max-width:980px;margin:0 auto;padding:0 18px;}
 .frame{border:var(--rule) solid var(--ink);background:var(--cream);}
-.frame--double{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink);}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px;}
 
 /* ── bands ─────────────────────────────────── */
@@ -61,7 +60,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 header.plate{border-bottom:var(--rule) solid var(--ink);background:var(--teal);position:sticky;top:0;z-index:20;}
 .plate-inner{max-width:980px;margin:0 auto;padding:11px 18px;display:flex;flex-direction:column;align-items:center;gap:9px;}
 .wordmark{font-size:22px;letter-spacing:.3em;text-decoration:none;color:var(--ink);}
-.wordmark em{font-style:normal;color:var(--teal-deep);}
+.wordmark em{font-style:normal;color:var(--cream);}
 nav.chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;}
 nav.chapters a{
   color:var(--ink);text-decoration:none;border:2px solid var(--ink);

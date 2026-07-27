@@ -11,6 +11,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ChapterCard } from "@/components/trade/ChapterCard";
+import { Button } from "@/components/trade/Button";
 
 const CHAPTERS = [
   { to: "/", label: "Home" },
@@ -59,15 +61,11 @@ function NotFoundComponent() {
   return (
     <main>
       <div className="wrap">
-        <div className="card">
-          <span className="util no">Missing Reel</span>
-          <h2 className="display">Page Not Found</h2>
-          <p className="sub">That chapter isn't in this print.</p>
-        </div>
+        <ChapterCard eyebrow={<>Missing Reel</>} title={<>Page Not Found</>} subtitle={<>That chapter isn't in this print.</>} />
         <div style={{ textAlign: "center" }}>
-          <Link className="btn" to="/">
+          <Button to="/">
             Back To The Front
-          </Link>
+          </Button>
         </div>
       </div>
     </main>
@@ -84,11 +82,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <main>
       <div className="wrap">
-        <div className="card">
-          <span className="util no">Projector Jam</span>
-          <h2 className="display">This Page Didn't Load</h2>
-          <p className="sub">Something went wrong on our end.</p>
-        </div>
+        <ChapterCard eyebrow={<>Projector Jam</>} title={<>This Page Didn't Load</>} subtitle={<>Something went wrong on our end.</>} />
         <div style={{ textAlign: "center" }}>
           <button
             type="button"

@@ -1,4 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChapterCard } from "@/components/trade/ChapterCard";
+import { Ornament } from "@/components/trade/Ornament";
+import { Button } from "@/components/trade/Button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,18 +26,14 @@ function Home() {
               <span className="util presents">For Mini Split &amp; Variable-Speed Contractors</span>
               <h1 className="display deco">The Operating System For High-Ticket HVAC</h1>
               <p className="lede">Your website, your search rankings, your customer and job records, and an AI that knows your company — one system, one bill, built by a contractor who runs his own shop on it every day.</p>
-              <Link className="btn btn--coral" to="/apply">Apply For Your Market</Link>
+              <Button to="/apply" variant="coral">Apply For Your Market</Button>
               <span className="btn-note">This is not for every HVAC contractor. I am looking for a specific one.<br />Limited slots per metro &mdash; most cities hold fewer than five.</span>
             </div>
           </div>
         </section>
       
         <div className="wrap">
-          <div className="card">
-            <span className="util no">The Whole Thing</span>
-            <h2 className="display">Three Systems, One Bill</h2>
-            <p className="sub">Most contractors buy these from four vendors who never speak to each other.</p>
-          </div>
+          <ChapterCard eyebrow={<>The Whole Thing</>} title={<>Three Systems, One Bill</>} subtitle={<>Most contractors buy these from four vendors who never speak to each other.</>} />
       
           <div className="equation">
             <div className="eq-panel">
@@ -63,22 +62,12 @@ function Home() {
             <p>Assembled from separate vendors, none of that happens — and you become the integration layer, on nights and weekends.</p>
           </div>
       
-          <svg className="orn" viewBox="0 0 132 20" aria-hidden="true">
-            <path d="M8 10 Q16 2 24 10 T40 10" />
-            <circle cx="52" cy="10" r="3" />
-            <line x1="62" y1="10" x2="70" y2="10" />
-            <circle cx="80" cy="10" r="3" />
-            <path d="M92 10 Q100 2 108 10 T124 10" />
-          </svg>
+          <Ornament />
         </div>
       
         <section className="band band--cream">
           <div className="wrap">
-            <div className="card">
-              <span className="util no">The Numbers</span>
-              <h2 className="display">One Company. One Quarter.</h2>
-              <p className="sub">My own HVAC company, running this system. Not a case study I bought.</p>
-            </div>
+            <ChapterCard eyebrow={<>The Numbers</>} title={<>One Company. One Quarter.</>} subtitle={<>My own HVAC company, running this system. Not a case study I bought.</>} />
       
             <div className="bignums">
               <div className="bignum"><b>429</b><span className="util">Clicks</span></div>
@@ -124,11 +113,7 @@ function Home() {
         </section>
       
         <div className="wrap">
-          <div className="card">
-            <span className="util no">The Secret Sauce</span>
-            <h2 className="display">Two Kinds Of Lead</h2>
-            <p className="sub">They cost about the same to generate. They are not worth the same.</p>
-          </div>
+          <ChapterCard eyebrow={<>The Secret Sauce</>} title={<>Two Kinds Of Lead</>} subtitle={<>They cost about the same to generate. They are not worth the same.</>} />
       
           <div className="leadcompare">
             <div className="lead-col lead-col--bad">
@@ -162,21 +147,11 @@ function Home() {
             <p>Marketing that brings the wrong customer, or a CRM with nothing feeding it, each get you halfway. Together they compound. That's the part you cannot assemble from four vendors.</p>
           </div>
       
-          <svg className="orn" viewBox="0 0 132 20" aria-hidden="true">
-            <path d="M8 10 Q16 2 24 10 T40 10" />
-            <circle cx="52" cy="10" r="3" />
-            <line x1="62" y1="10" x2="70" y2="10" />
-            <circle cx="80" cy="10" r="3" />
-            <path d="M92 10 Q100 2 108 10 T124 10" />
-          </svg>
+          <Ornament />
         </div>
       
         <div className="wrap">
-          <div className="card">
-            <span className="util no">Important</span>
-            <h2 className="display">Built For One Niche, Deliberately</h2>
-            <p className="sub">It is very good at one thing and useless at everything else.</p>
-          </div>
+          <ChapterCard eyebrow={<>Important</>} title={<>Built For One Niche, Deliberately</>} subtitle={<>It is very good at one thing and useless at everything else.</>} />
       
           <div className="block">
             <p>I install mini splits, ductless, and variable-speed systems. Every page this system publishes is written for that customer — the homeowner comparing Mitsubishi against Daikin, asking about Manual J, planning a five-figure project in a house they intend to keep.</p>
@@ -209,11 +184,7 @@ function Home() {
           </div>
           <p className="reel-note">Thumbnail: Eric on camera, plain text overlay — “If you win on price, this isn't for you.”</p>
       
-          <div className="card">
-            <span className="util no">In Brief</span>
-            <h2 className="display">The Shorts</h2>
-            <p className="sub">Two minutes each. Watch whichever applies to you.</p>
-          </div>
+          <ChapterCard eyebrow={<>In Brief</>} title={<>The Shorts</>} subtitle={<>Two minutes each. Watch whichever applies to you.</>} />
           <p className="pan-hint util">&larr; Slide to pan across &rarr;</p>
         </div>
       
@@ -244,7 +215,7 @@ function Home() {
           <span className="util">If You're Still Reading</span>
           <h2 className="display deco-sm" style={{ marginTop: "14px" }}>Markets Fill Once, Then They're Closed</h2>
           <p className="block" style={{ fontStyle: "italic" }}>A short application first. If it's not a fit, I'll tell you in a sentence and we'll both keep our afternoon.</p>
-          <Link className="btn btn--coral" to="/apply">Apply For Your Market</Link>
+          <Button to="/apply" variant="coral">Apply For Your Market</Button>
         </div>
     </main>
   );
