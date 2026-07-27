@@ -34,9 +34,9 @@ export function Button(props: ButtonAsLink | ButtonAsButton) {
     );
   }
 
-  const { to: _to, variant: _variant, children: _children, type, ...rest } = props;
+  const { to: _to, variant: _variant, children: _children, ...rest } = props;
   return (
-    <button {...rest} type={type ?? "button"} className={classFor(variant)}>
+    <button {...rest} type={rest.type ?? "button"} className={classFor(variant)}>
       {children}
     </button>
   );
