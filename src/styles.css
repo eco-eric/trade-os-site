@@ -364,8 +364,8 @@ footer{flex-shrink:0;}
 .price-body{padding:8px 18px 6px;}
 .price-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:2px dotted var(--ink);padding:14px 0;font-size:16.5px;}
 .price-line:last-child{border-bottom:0;}
-.price-line b{font-family:"Jost",sans-serif;font-weight:700;font-size:25px;white-space:nowrap;text-align:right;}
-.price-line i{display:block;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.09em;font-size:13px;color:var(--teal-deep);margin-top:4px;}
+.price-line b{font-family:"Jost",sans-serif;font-weight:700;font-size:25px;text-align:right;flex:0 0 auto;max-width:52%;}
+.price-line i{display:block;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.09em;font-size:13px;color:var(--teal-deep);margin-top:4px;white-space:normal;}
 .price-foot{background:var(--mint);border-top:var(--rule) solid var(--ink);padding:16px 18px;}
 .price-foot p{margin:0 0 12px;font-size:15.5px;line-height:1.55;}
 .price-foot p:last-child{margin-bottom:0;}
