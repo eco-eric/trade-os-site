@@ -47,16 +47,12 @@ function Proof() {
             </div>
           </div>
       
-          <div className="reel">
-            <div className="reel-screen">
-              <div className="play" aria-hidden="true"></div>
-              <div className="slate">
-                <b>Reel Two — Inside My Search Console</b>
-                <span className="util runtime">Runtime 4:00</span>
-              </div>
-            </div>
-            <div className="reel-strip util">Embed: unedited screen recording</div>
-          </div>
+          <VideoSlot
+            title={<>Reel Two — Inside My Search Console</>}
+            runtime={<>Runtime 4:00</>}
+            strip={<>Embed: unedited screen recording</>}
+          />
+
           <p className="reel-note">Live in the account. Change the dates, sort the columns, filter the queries. This is the one that can't be faked.</p>
       
           <div className="block">
