@@ -130,9 +130,11 @@ nav.chapters a{min-height:44px;display:flex;align-items:center;}
 .short:nth-child(5) .short-screen{background:var(--cream-2);}
 .short-screen .label{
   font-family:"Jost",sans-serif;font-weight:700;text-transform:uppercase;
-  letter-spacing:.09em;font-size:19px;line-height:1.15;color:var(--ink);
-  text-align:center;
+  letter-spacing:.09em;font-size:19px;line-height:1.15;color:var(--cream);
+  text-shadow:3px 3px 0 var(--ink);text-align:center;
 }
+.short:nth-child(2) .label,.short:nth-child(5) .label{color:var(--mustard);}
+
 .short-play{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);}
 .short-cap{padding:14px 12px;text-align:center;font-size:15px;font-style:italic;line-height:1.5;}
 
