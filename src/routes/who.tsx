@@ -1,4 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { ChapterCard } from "@/components/trade/ChapterCard";
+import { Ornament } from "@/components/trade/Ornament";
+import { Button } from "@/components/trade/Button";
 
 export const Route = createFileRoute("/who")({
   head: () => ({
@@ -18,11 +21,7 @@ function Who() {
   return (
     <main>
       <div className="wrap">
-          <div className="card">
-            <span className="util no">Please Read Carefully</span>
-            <h2 className="display">Who This Is For</h2>
-            <p className="sub">And, just as importantly, who it isn't.</p>
-          </div>
+          <ChapterCard eyebrow={<>Please Read Carefully</>} title={<>Who This Is For</>} subtitle={<>And, just as importantly, who it isn't.</>} />
       
           <div className="block">
             <p>This isn't false scarcity. It's that I only know how to do one thing well, and I'd rather do it for ten contractors who want the same customer I want than thirty who don't.</p>
@@ -60,18 +59,9 @@ function Who() {
             <p><b>On answering the phone.</b> This is in the agreement, plainly: if leads go unanswered, we end it. Not as a threat — it's that unworked leads make the numbers look like the system failed, and I'm building this on numbers.</p>
           </div>
       
-          <svg className="orn" viewBox="0 0 132 20" aria-hidden="true">
-            <path d="M8 10 Q16 2 24 10 T40 10" />
-            <circle cx="52" cy="10" r="3" />
-            <line x1="62" y1="10" x2="70" y2="10" />
-            <circle cx="80" cy="10" r="3" />
-            <path d="M92 10 Q100 2 108 10 T124 10" />
-          </svg>
+          <Ornament />
       
-          <div className="card">
-            <span className="util no">Appendix</span>
-            <h2 className="display">Questions I Get</h2>
-          </div>
+          <ChapterCard eyebrow={<>Appendix</>} title={<>Questions I Get</>} />
       
           <div className="faq">
             <details>
@@ -101,7 +91,7 @@ function Who() {
           </div>
       
           <div className="block" style={{ marginTop: "26px", textAlign: "center" }}>
-            <Link className="btn btn--coral" to="/apply">Apply For Your Market</Link>
+            <Button to="/apply" variant="coral">Apply For Your Market</Button>
           </div>
         </div>
     </main>

@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ChapterCard } from "@/components/trade/ChapterCard";
+import { Button } from "@/components/trade/Button";
 
 export const Route = createFileRoute("/apply")({
   head: () => ({
@@ -18,11 +20,7 @@ function Apply() {
   return (
     <main>
       <div className="wrap">
-          <div className="card">
-            <span className="util no">Final Chapter</span>
-            <h2 className="display">Apply For Your Market</h2>
-            <p className="sub">Six questions. I answer every one personally.</p>
-          </div>
+          <ChapterCard eyebrow={<>Final Chapter</>} title={<>Apply For Your Market</>} subtitle={<>Six questions. I answer every one personally.</>} />
       
           <div className="block">
             <p style={{ textAlign: "center" }}>I read these myself and reply within a day. If it's not a fit I'll say so directly — you'll have your answer in a sentence instead of a sales sequence.</p>
@@ -66,7 +64,7 @@ function Apply() {
               <textarea id="f6" placeholder="Be blunt. It helps."></textarea>
             </div>
             <div style={{ textAlign: "center" }}>
-              <button type="button" className="btn btn--coral">Send Application</button>
+              <Button variant="coral">Send Application</Button>
               <span className="btn-note">Wire this to your CRM and your calendar link.</span>
             </div>
           </div>
