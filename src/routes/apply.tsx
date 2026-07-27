@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Button } from "@/components/trade/Button";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/apply")({
   head: () => ({
@@ -16,7 +18,75 @@ export const Route = createFileRoute("/apply")({
   component: Apply,
 });
 
+const RATE_KEY = "tradeos_apply_last_submit";
+const RATE_MS = 60_000;
+
 function Apply() {
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    // Honeypot — real people leave this empty.
+    if (String(data.get("company_website") ?? "").trim() !== "") {
+      setSent(true);
+      return;
+    }
+
+    // Simple client-side rate limit.
+    try {
+      const last = Number(window.localStorage.getItem(RATE_KEY) ?? 0);
+      if (last && Date.now() - last < RATE_MS) {
+        setError("You just sent an application. Give it a minute before sending another.");
+        return;
+      }
+    } catch {
+      /* storage unavailable — continue */
+    }
+
+    const pick = (v: FormDataEntryValue | null) => {
+      const s = String(v ?? "").trim();
+      return s === "" || s === "Select one" ? null : s;
+    };
+
+    const payload = {
+      name_company: String(data.get("name_company") ?? "").trim(),
+      market: String(data.get("market") ?? "").trim(),
+      phone: String(data.get("phone") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      ductless_share: pick(data.get("ductless_share")),
+      typical_ticket: pick(data.get("typical_ticket")),
+      notes: String(data.get("notes") ?? "").trim() || null,
+    };
+
+    if (!payload.name_company || !payload.market || !payload.phone || !payload.email) {
+      setError("Please fill in your name & company, market, phone, and email.");
+      return;
+    }
+
+    setBusy(true);
+    const { error: insertError } = await supabase.from("applications").insert(payload);
+    setBusy(false);
+
+    if (insertError) {
+      setError("Something went wrong sending that. Try again, or call instead.");
+      return;
+    }
+
+    try {
+      window.localStorage.setItem(RATE_KEY, String(Date.now()));
+    } catch {
+      /* ignore */
+    }
+    setSent(true);
+  }
+
   return (
     <main>
       <div className="wrap">
@@ -25,23 +95,33 @@ function Apply() {
           <div className="block">
             <p style={{ textAlign: "center" }}>I read these myself and reply within a day. If it's not a fit I'll say so directly — you'll have your answer in a sentence instead of a sales sequence.</p>
           </div>
-      
-          <div className="formbox">
+
+          {sent ? (
+            <div className="confirm-panel">
+              <p>Application received. I read these myself and reply within a day.</p>
+            </div>
+          ) : (
+          <form className="formbox" onSubmit={handleSubmit} noValidate>
+            {error ? <div className="form-error" role="alert">{error}</div> : null}
             <div className="field">
               <label htmlFor="f1" className="util">Name &amp; Company</label>
-              <input id="f1" type="text" autoComplete="organization" />
+              <input id="f1" name="name_company" type="text" autoComplete="organization" />
             </div>
             <div className="field">
               <label htmlFor="f2" className="util">City &amp; State You Serve</label>
-              <input id="f2" type="text" />
+              <input id="f2" name="market" type="text" />
             </div>
             <div className="field">
               <label htmlFor="f3" className="util">Phone</label>
-              <input id="f3" type="tel" autoComplete="tel" />
+              <input id="f3" name="phone" type="tel" autoComplete="tel" />
+            </div>
+            <div className="field">
+              <label htmlFor="f3b" className="util">Email</label>
+              <input id="f3b" name="email" type="email" autoComplete="email" />
             </div>
             <div className="field">
               <label htmlFor="f4" className="util">What Share Of Your Work Is Ductless Or Variable-Speed?</label>
-              <select id="f4" defaultValue="Select one">
+              <select id="f4" name="ductless_share" defaultValue="Select one">
                 <option>Select one</option>
                 <option>It's most of what we do</option>
                 <option>A good portion, and growing</option>
@@ -51,7 +131,7 @@ function Apply() {
             </div>
             <div className="field">
               <label htmlFor="f5" className="util">Typical Install Ticket</label>
-              <select id="f5" defaultValue="Select one">
+              <select id="f5" name="typical_ticket" defaultValue="Select one">
                 <option>Select one</option>
                 <option>Under $8,000</option>
                 <option>$8,000–15,000</option>
@@ -61,14 +141,21 @@ function Apply() {
             </div>
             <div className="field">
               <label htmlFor="f6" className="util">What's Not Working Right Now?</label>
-              <textarea id="f6" placeholder="Be blunt. It helps."></textarea>
+              <textarea id="f6" name="notes" placeholder="Be blunt. It helps."></textarea>
+            </div>
+            <div className="hp" aria-hidden="true">
+              <label htmlFor="company_website">Company Website</label>
+              <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <div style={{ textAlign: "center" }}>
-              <Button variant="coral">Send Application</Button>
-              <span className="btn-note">Wire this to your CRM and your calendar link.</span>
+              <Button variant="coral" type="submit" disabled={busy}>
+                {busy ? "Sending…" : "Send Application"}
+              </Button>
             </div>
-          </div>
+          </form>
+          )}
         </div>
     </main>
   );
 }
+
