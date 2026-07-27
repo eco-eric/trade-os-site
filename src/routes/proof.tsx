@@ -3,6 +3,7 @@ import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Ornament } from "@/components/trade/Ornament";
 import { Button } from "@/components/trade/Button";
 import { Band } from "@/components/trade/Band";
+import { VideoSlot } from "@/components/trade/VideoSlot";
 
 export const Route = createFileRoute("/proof")({
   head: () => ({
