@@ -315,3 +315,8 @@ footer .fm{font-size:16px;color:var(--mustard);}
   .short{flex:0 0 30%;}
   .wordmark{font-size:25px;}
 }
+
+/* ── shell ─────────────────────────────────── */
+body{display:flex;flex-direction:column;min-height:100vh;}
+body > main{flex:1 0 auto;padding-bottom:40px;}
+footer{flex-shrink:0;}
