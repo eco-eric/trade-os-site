@@ -102,7 +102,10 @@ function Included() {
       
           <div className="block">
             <p style={{ textAlign: "center" }}>Exact investment depends on your market and what you already have in place. I'll give you the number on the call — it's one page, in writing, including what it becomes after year one. No surprises at renewal.</p>
-            <div style={{ textAlign: "center" }}><Button to="/who">Am I The Right Contractor?</Button></div>
+            <div style={{ textAlign: "center" }}>
+              <Button to="/pricing">See What It Costs</Button>
+              <span className="btn-note">Posted publicly. No call required.</span>
+            </div>
           </div>
         </div>
     </main>
