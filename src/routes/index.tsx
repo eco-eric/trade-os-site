@@ -23,15 +23,18 @@ function Home() {
     <main>
       <section className="tableau">
           <div className="wrap">
-            <div className="frame tableau-box">
-              <span className="util presents">For Mini Split &amp; Variable-Speed Contractors</span>
-              <h1 className="display deco">The Operating System For High-Ticket HVAC</h1>
-              <p className="lede">Your website, your search rankings, your customer and job records, and an AI that knows your company — one system, one bill, built by a contractor who runs his own shop on it every day.</p>
-              <Button to="/apply" variant="coral">Apply For Your Market</Button>
-              <span className="btn-note">This is not for every HVAC contractor. I am looking for a specific one.<br />Limited slots per metro &mdash; most cities hold fewer than five.</span>
+            <div className="frame-ring">
+              <div className="frame tableau-box">
+                <span className="util presents">For Mini Split &amp; Variable-Speed Contractors</span>
+                <h1 className="display deco">The Operating System For High-Ticket HVAC</h1>
+                <p className="lede">Your website, your search rankings, your customer and job records, and an AI that knows your company — one system, one bill, built by a contractor who runs his own shop on it every day.</p>
+                <Button to="/apply" variant="coral">Apply For Your Market</Button>
+                <span className="btn-note">This is not for every HVAC contractor. I am looking for a specific one.<br />Limited slots per metro &mdash; most cities hold fewer than five.</span>
+              </div>
             </div>
           </div>
         </section>
+
       
         <div className="wrap">
           <ChapterCard eyebrow={<>The Whole Thing</>} title={<>Three Systems, One Bill</>} subtitle={<>Most contractors buy these from four vendors who never speak to each other.</>} />
