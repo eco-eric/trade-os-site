@@ -210,6 +210,17 @@ nav.chapters a{min-height:44px;display:flex;align-items:center;}
   font-family:Georgia,serif;font-size:17px;border-radius:0;color:var(--ink);
 }
 .field textarea{min-height:88px;resize:vertical;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.form-error{
+  border:var(--rule) solid var(--ink);background:var(--cream-2);color:var(--coral-ink);
+  padding:12px;margin-bottom:16px;font-family:Georgia,serif;font-size:17px;line-height:1.55;text-align:center;
+}
+.confirm-panel{
+  border:var(--rule) solid var(--ink);background:var(--cream);max-width:580px;margin:0 auto;
+  padding:26px 20px;text-align:center;
+}
+.confirm-panel p{margin:0;font-family:Georgia,serif;font-size:18px;line-height:1.68;}
+
 
 /* ── faq ───────────────────────────────────── */
 .faq{max-width:640px;margin:0 auto;}
