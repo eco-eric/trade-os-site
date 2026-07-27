@@ -212,6 +212,40 @@ function Home() {
             <div className="short-cap">Asking my own system questions about my own jobs.</div>
           </article>
         </div>
+
+        <Band variant="mint">
+          <div className="wrap">
+            <ChapterCard eyebrow={<>Updated Weekly</>} title={<>Market Availability</>} subtitle={<>Posted honestly, whether or not it helps me.</>} />
+
+            <div className="avail">
+              <div className="avail-head util">The Policy, Plainly</div>
+              <div className="avail-policy">
+                <p><b>Right now it's one contractor per metro.</b> Not five, not three. One. In metros over a million I'll occasionally consider a second, decided case by case.</p>
+                <p>I'd rather grow slowly and have this work than fill a map and have it not. Every market I open, I have to actually serve — content, buildout, and my own attention. That's the real limit.</p>
+                <p><b>Here's the part most people wouldn't tell you: it won't stay at one.</b> Every market has a cap and I can't tell you what it is until I've worked that market and seen what it produces. A metro of 500,000 might eventually hold two. A large one might hold more. Whether that's six months out or a year, I don't know yet — and I'm not going to invent a number to make this sale easier.</p>
+                <p><b>What I can tell you is what being first is worth,</b> because in search it's not a courtesy. It's a compounding head start:</p>
+                <ul className="firstmover">
+                  <li><b>A year of content the next guy doesn't have.</b> Rankings are earned over time. The second contractor into your market starts at zero against pages that have been building authority the entire time.</li>
+                  <li><b>Your jobs are the proof.</b> Project pages, photos, and reviews accumulate under your name. That library is not transferable and not replicable.</li>
+                  <li><b>Your founding rate is locked.</b> When a market opens further, later partners pay more. Permanently.</li>
+                  <li><b>You shape it.</b> The system gets built around how the early partners actually work.</li>
+                </ul>
+                <p>[ DECIDE: state your minimum commitment here — e.g. sole partner for the first twelve months, and written notice before any additional slot opens in your market. ]</p>
+              </div>
+              <div className="avail-head util" style={{ borderTop: "var(--rule) solid var(--ink)" }}>Current Status</div>
+              <div className="avail-list">
+                <div className="avail-row"><span>Dallas&ndash;Fort Worth, TX</span><i className="st st-closed">Filled</i></div>
+                <div className="avail-row"><span>[ Metro ]</span><i className="st st-wait">Waiting List</i></div>
+                <div className="avail-row"><span>[ Metro ]</span><i className="st st-wait">Waiting List</i></div>
+                <div className="avail-row"><span>[ Metro ]</span><i className="st st-open">Open</i></div>
+                <div className="avail-row"><span>[ Metro ]</span><i className="st st-open">Open</i></div>
+                <div className="avail-row"><span>Everywhere else</span><i className="st st-open">Open</i></div>
+              </div>
+              <div className="avail-foot util">Last updated [ Month DD, YYYY ]</div>
+            </div>
+            <p className="reel-note">If your market shows a waiting list, apply anyway — lists move, and I'll tell you where you stand.</p>
+          </div>
+        </Band>
       
         <div className="closing">
           <span className="util">If You're Still Reading</span>
