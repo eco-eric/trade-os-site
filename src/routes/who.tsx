@@ -70,7 +70,14 @@ function Who() {
             </details>
             <details>
               <summary>What does it cost?<span></span></summary>
-              <div className="answer">There's a buildout fee and a monthly. Both go on one page in writing before you sign, including the rate after year one. I give you the number on the call, once I know your market and what you already have — quoting blind helps neither of us.</div>
+              <div className="answer">
+                It's posted publicly — see{" "}
+                <Link to="/pricing" style={{ color: "var(--coral-ink)" }}>
+                  What It Costs
+                </Link>
+                . Buildout, monthly, and the year-two rate are all listed, and all three go into your agreement in
+                writing before you sign.
+              </div>
             </details>
             <details>
               <summary>Will you sell this to my competitor?<span></span></summary>
