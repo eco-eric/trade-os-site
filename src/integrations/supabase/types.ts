@@ -14,7 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      applications: {
+        Row: {
+          created_at: string
+          ductless_share: string | null
+          email: string
+          id: string
+          market: string
+          name_company: string
+          notes: string | null
+          phone: string
+          status: string
+          typical_ticket: string | null
+        }
+        Insert: {
+          created_at?: string
+          ductless_share?: string | null
+          email: string
+          id?: string
+          market: string
+          name_company: string
+          notes?: string | null
+          phone: string
+          status?: string
+          typical_ticket?: string | null
+        }
+        Update: {
+          created_at?: string
+          ductless_share?: string | null
+          email?: string
+          id?: string
+          market?: string
+          name_company?: string
+          notes?: string | null
+          phone?: string
+          status?: string
+          typical_ticket?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
