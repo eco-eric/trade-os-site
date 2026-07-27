@@ -53,6 +53,11 @@ function Colophon() {
       <p className="display fm">TRADE&nbsp;·&nbsp;OS</p>
       <p className="util">For mini split &amp; variable-speed contractors</p>
       <p className="util">Proven at Truficient · Dallas–Fort Worth · Tenant No. 1</p>
+      <p style={{ marginTop: "14px" }}>
+        <Link className="footlink util" to="/pricing">
+          What It Costs
+        </Link>
+      </p>
     </footer>
   );
 }

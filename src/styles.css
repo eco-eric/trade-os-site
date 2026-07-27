@@ -356,3 +356,26 @@ footer{flex-shrink:0;}
   display:block;font-family:"Jost",sans-serif;font-weight:700;text-transform:uppercase;
   letter-spacing:.05em;font-size:14px;margin-bottom:4px;color:var(--teal-deep);
 }
+
+/* ── pricing ───────────────────────────────── */
+.pricecard{border:var(--rule) solid var(--ink);background:var(--cream);max-width:620px;margin:26px auto;}
+.price-head{background:var(--teal);padding:16px 14px;text-align:center;border-bottom:var(--rule) solid var(--ink);}
+.price-head b{display:block;margin-top:8px;font-size:23px;color:var(--mustard);text-shadow:3px 3px 0 var(--ink);}
+.price-body{padding:8px 18px 6px;}
+.price-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:2px dotted var(--ink);padding:14px 0;font-size:16.5px;}
+.price-line:last-child{border-bottom:0;}
+.price-line b{font-family:"Jost",sans-serif;font-weight:700;font-size:25px;text-align:right;flex:0 0 auto;max-width:52%;}
+.price-line i{display:block;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-style:normal;text-transform:uppercase;letter-spacing:.09em;font-size:13px;color:var(--teal-deep);margin-top:4px;white-space:normal;}
+.price-foot{background:var(--mint);border-top:var(--rule) solid var(--ink);padding:16px 18px;}
+.price-foot p{margin:0 0 12px;font-size:15.5px;line-height:1.55;}
+.price-foot p:last-child{margin-bottom:0;}
+.pricecard--muted .price-head{background:var(--cream-2);}
+.pricecard--muted .price-head b{color:var(--ink);text-shadow:none;}
+.pricecard--muted .price-line b{font-size:21px;}
+.pricecard--muted .price-foot{background:var(--cream-2);}
+.footlink{color:var(--mustard);text-decoration:none;border-bottom:2px solid var(--mustard);padding-bottom:2px;display:inline-block;}
+.price-line > span{flex:1 1 auto;min-width:0;}
+@media(max-width:719px){
+  .price-line{flex-direction:column;align-items:flex-start;gap:6px;}
+  .price-line b{text-align:left;max-width:100%;}
+}
