@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Button } from "@/components/trade/Button";
 import { Band } from "@/components/trade/Band";
