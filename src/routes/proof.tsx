@@ -112,16 +112,12 @@ function Proof() {
         <div className="wrap">
           <ChapterCard eyebrow={<>Newer Evidence</>} title={<>What The AI Says About You</>} subtitle={<>A growing number of your customers ask a machine first.</>} />
       
-          <div className="reel">
-            <div className="reel-screen">
-              <div className="play" aria-hidden="true"></div>
-              <div className="slate">
-                <b>Reel Three — Asking Three AIs, Logged Out</b>
-                <span className="util runtime">Runtime 3:00</span>
-              </div>
-            </div>
-            <div className="reel-strip util">Embed: ChatGPT · Gemini · Perplexity, same question</div>
-          </div>
+          <VideoSlot
+            title={<>Reel Three — Asking Three AIs, Logged Out</>}
+            runtime={<>Runtime 3:00</>}
+            strip={<>Embed: ChatGPT · Gemini · Perplexity, same question</>}
+          />
+
           <p className="reel-note">Recorded in a private window, signed out, from a Dallas connection. Also run from out of state, as someone shopping for a parent.</p>
       
           <div className="block">
