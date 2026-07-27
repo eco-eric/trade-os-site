@@ -74,7 +74,7 @@ function Who() {
             </details>
             <details>
               <summary>Will you sell this to my competitor?<span></span></summary>
-              <div className="answer">Each market holds a limited number of slots, sized to the market — in most cities, fewer than five. When they're filled, it's closed. Leads are never resold, never shared, and never sent to two contractors.</div>
+              <div className="answer">No. Right now it's one contractor per metro. Metros over a million people may open a second slot, decided case by case. Not today. Right now it's one contractor per metro, and I'd rather be straight with you than sell you a promise I can't keep: eventually most markets will hold more than one. Every market has a cap and I won't know yours until I've worked it. What I can tell you is that being first in search compounds — a year of rankings, project pages, and reviews is very hard for a later entrant to catch. Current availability is posted on the home page. Leads are never resold, never shared, and never sent to two contractors.</div>
             </details>
             <details>
               <summary>Who owns the website and the data?<span></span></summary>
