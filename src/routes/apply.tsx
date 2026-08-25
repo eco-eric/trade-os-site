@@ -140,7 +140,61 @@ function Apply() {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="f6" className="util">What's Not Working Right Now?</label>
+              <label htmlFor="f7" className="util">How Many Trucks?</label>
+              <select id="f7" name="truck_count" defaultValue="Select one">
+                <option>Select one</option>
+                <option>1</option>
+                <option>2–3</option>
+                <option>4–6</option>
+                <option>7 or more</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="f8" className="util">Field Techs</label>
+              <select id="f8" name="field_tech_count" defaultValue="Select one">
+                <option>Select one</option>
+                <option>Just me</option>
+                <option>2–4</option>
+                <option>5–9</option>
+                <option>10 or more</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="f9" className="util">Office Staff</label>
+              <select id="f9" name="office_staff" defaultValue="Select one">
+                <option>Select one</option>
+                <option>None — I handle it</option>
+                <option>Part-time or family helps out</option>
+                <option>1 full-time</option>
+                <option>2 or more</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="f10" className="util">Monthly Marketing Spend</label>
+              <select id="f10" name="marketing_spend" defaultValue="Select one">
+                <option>Select one</option>
+                <option>Nothing right now</option>
+                <option>Under $1,000</option>
+                <option>$1,000–$3,000</option>
+                <option>$3,000–$7,000</option>
+                <option>$7,000+</option>
+              </select>
+            </div>
+            <div className="field">
+              <fieldset>
+                <legend className="util">What Are You Running Your Business On?</legend>
+                <div className="checkgrid">
+                  {TOOL_OPTIONS.map((tool) => (
+                    <label key={tool}>
+                      <input type="checkbox" name="current_tools" value={tool} />
+                      <span>{tool}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+            <div className="field">
+              <label htmlFor="f6" className="util">What's Not Working Right Now — Marketing, Ops, Whatever It Is</label>
               <textarea id="f6" name="notes" placeholder="Be blunt. It helps."></textarea>
             </div>
             <div className="hp" aria-hidden="true">
