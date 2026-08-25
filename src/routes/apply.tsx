@@ -138,20 +138,20 @@ function Apply() {
           <form className="formbox" onSubmit={handleSubmit} noValidate>
             {error ? <div className="form-error" role="alert">{error}</div> : null}
             <div className="field">
-              <label htmlFor="f1" className="util">Name &amp; Company</label>
-              <input id="f1" name="name_company" type="text" autoComplete="organization" />
+              <label htmlFor="f1" className="util">Name &amp; Company <span className="req">*</span></label>
+              <input id="f1" name="name_company" type="text" autoComplete="organization" required aria-required="true" />
             </div>
             <div className="field">
-              <label htmlFor="f2" className="util">City &amp; State You Serve</label>
-              <input id="f2" name="market" type="text" />
+              <label htmlFor="f2" className="util">City &amp; State You Serve <span className="req">*</span></label>
+              <input id="f2" name="market" type="text" required aria-required="true" />
             </div>
             <div className="field">
-              <label htmlFor="f3" className="util">Phone</label>
-              <input id="f3" name="phone" type="tel" autoComplete="tel" />
+              <label htmlFor="f3" className="util">Phone <span className="req">*</span></label>
+              <input id="f3" name="phone" type="tel" autoComplete="tel" required aria-required="true" />
             </div>
             <div className="field">
-              <label htmlFor="f3b" className="util">Email</label>
-              <input id="f3b" name="email" type="email" autoComplete="email" />
+              <label htmlFor="f3b" className="util">Email <span className="req">*</span></label>
+              <input id="f3b" name="email" type="email" autoComplete="email" required aria-required="true" />
             </div>
             <div className="field">
               <label htmlFor="f4" className="util">What Share Of Your Work Is Ductless Or Variable-Speed?</label>
