@@ -21,6 +21,18 @@ export const Route = createFileRoute("/apply")({
 const RATE_KEY = "tradeos_apply_last_submit";
 const RATE_MS = 60_000;
 
+const TOOL_OPTIONS = [
+  "ServiceTitan",
+  "Housecall Pro",
+  "Jobber",
+  "FieldEdge",
+  "Workiz",
+  "QuickBooks",
+  "Spreadsheets or paper",
+  "Angi, Thumbtack, or similar lead services",
+  "Other",
+];
+
 function Apply() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
