@@ -17,38 +17,53 @@ export type Database = {
       applications: {
         Row: {
           created_at: string
+          current_tools: Json | null
           ductless_share: string | null
           email: string
+          field_tech_count: string | null
           id: string
           market: string
+          marketing_spend: string | null
           name_company: string
           notes: string | null
+          office_staff: string | null
           phone: string
           status: string
+          truck_count: string | null
           typical_ticket: string | null
         }
         Insert: {
           created_at?: string
+          current_tools?: Json | null
           ductless_share?: string | null
           email: string
+          field_tech_count?: string | null
           id?: string
           market: string
+          marketing_spend?: string | null
           name_company: string
           notes?: string | null
+          office_staff?: string | null
           phone: string
           status?: string
+          truck_count?: string | null
           typical_ticket?: string | null
         }
         Update: {
           created_at?: string
+          current_tools?: Json | null
           ductless_share?: string | null
           email?: string
+          field_tech_count?: string | null
           id?: string
           market?: string
+          marketing_spend?: string | null
           name_company?: string
           notes?: string | null
+          office_staff?: string | null
           phone?: string
           status?: string
+          truck_count?: string | null
           typical_ticket?: string | null
         }
         Relationships: []
