@@ -67,6 +67,8 @@ function Apply() {
       return s === "" || s === "Select one" ? null : s;
     };
 
+    const tools = data.getAll("current_tools").map((v) => String(v));
+
     const payload = {
       name_company: String(data.get("name_company") ?? "").trim(),
       market: String(data.get("market") ?? "").trim(),
@@ -74,11 +76,31 @@ function Apply() {
       email: String(data.get("email") ?? "").trim(),
       ductless_share: pick(data.get("ductless_share")),
       typical_ticket: pick(data.get("typical_ticket")),
+      truck_count: pick(data.get("truck_count")),
+      field_tech_count: pick(data.get("field_tech_count")),
+      office_staff: pick(data.get("office_staff")),
+      marketing_spend: pick(data.get("marketing_spend")),
+      current_tools: tools,
       notes: String(data.get("notes") ?? "").trim() || null,
     };
 
     if (!payload.name_company || !payload.market || !payload.phone || !payload.email) {
       setError("Please fill in your name & company, market, phone, and email.");
+      return;
+    }
+
+    if (
+      !payload.truck_count ||
+      !payload.field_tech_count ||
+      !payload.office_staff ||
+      !payload.marketing_spend
+    ) {
+      setError("Please answer the questions about trucks, techs, office staff, and marketing spend.");
+      return;
+    }
+
+    if (tools.length === 0) {
+      setError("Please pick at least one thing you're running your business on.");
       return;
     }
 
