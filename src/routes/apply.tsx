@@ -21,6 +21,18 @@ export const Route = createFileRoute("/apply")({
 const RATE_KEY = "tradeos_apply_last_submit";
 const RATE_MS = 60_000;
 
+const TOOL_OPTIONS = [
+  "ServiceTitan",
+  "Housecall Pro",
+  "Jobber",
+  "FieldEdge",
+  "Workiz",
+  "QuickBooks",
+  "Spreadsheets or paper",
+  "Angi, Thumbtack, or similar lead services",
+  "Other",
+];
+
 function Apply() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -55,6 +67,8 @@ function Apply() {
       return s === "" || s === "Select one" ? null : s;
     };
 
+    const tools = data.getAll("current_tools").map((v) => String(v));
+
     const payload = {
       name_company: String(data.get("name_company") ?? "").trim(),
       market: String(data.get("market") ?? "").trim(),
@@ -62,11 +76,31 @@ function Apply() {
       email: String(data.get("email") ?? "").trim(),
       ductless_share: pick(data.get("ductless_share")),
       typical_ticket: pick(data.get("typical_ticket")),
+      truck_count: pick(data.get("truck_count")),
+      field_tech_count: pick(data.get("field_tech_count")),
+      office_staff: pick(data.get("office_staff")),
+      marketing_spend: pick(data.get("marketing_spend")),
+      current_tools: tools,
       notes: String(data.get("notes") ?? "").trim() || null,
     };
 
     if (!payload.name_company || !payload.market || !payload.phone || !payload.email) {
       setError("Please fill in your name & company, market, phone, and email.");
+      return;
+    }
+
+    if (
+      !payload.truck_count ||
+      !payload.field_tech_count ||
+      !payload.office_staff ||
+      !payload.marketing_spend
+    ) {
+      setError("Please answer the questions about trucks, techs, office staff, and marketing spend.");
+      return;
+    }
+
+    if (tools.length === 0) {
+      setError("Please pick at least one thing you're running your business on.");
       return;
     }
 
@@ -140,7 +174,61 @@ function Apply() {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="f6" className="util">What's Not Working Right Now?</label>
+              <label htmlFor="f7" className="util">How Many Trucks?</label>
+              <select id="f7" name="truck_count" defaultValue="Select one">
+                <option>Select one</option>
+                <option>1</option>
+                <option>2–3</option>
+                <option>4–6</option>
+                <option>7 or more</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="f8" className="util">Field Techs</label>
+              <select id="f8" name="field_tech_count" defaultValue="Select one">
+                <option>Select one</option>
+                <option>Just me</option>
+                <option>2–4</option>
+                <option>5–9</option>
+                <option>10 or more</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="f9" className="util">Office Staff</label>
+              <select id="f9" name="office_staff" defaultValue="Select one">
+                <option>Select one</option>
+                <option>None — I handle it</option>
+                <option>Part-time or family helps out</option>
+                <option>1 full-time</option>
+                <option>2 or more</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="f10" className="util">Monthly Marketing Spend</label>
+              <select id="f10" name="marketing_spend" defaultValue="Select one">
+                <option>Select one</option>
+                <option>Nothing right now</option>
+                <option>Under $1,000</option>
+                <option>$1,000–$3,000</option>
+                <option>$3,000–$7,000</option>
+                <option>$7,000+</option>
+              </select>
+            </div>
+            <div className="field">
+              <fieldset>
+                <legend className="util">What Are You Running Your Business On?</legend>
+                <div className="checkgrid">
+                  {TOOL_OPTIONS.map((tool) => (
+                    <label key={tool}>
+                      <input type="checkbox" name="current_tools" value={tool} />
+                      <span>{tool}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+            <div className="field">
+              <label htmlFor="f6" className="util">What's Not Working Right Now — Marketing, Ops, Whatever It Is</label>
               <textarea id="f6" name="notes" placeholder="Be blunt. It helps."></textarea>
             </div>
             <div className="hp" aria-hidden="true">
