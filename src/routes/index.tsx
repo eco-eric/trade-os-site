@@ -9,7 +9,7 @@ import { VideoSlot } from "@/components/trade/VideoSlot";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Trade OS — The Operating System For High-Ticket HVAC" },
+      { title: "Trade-OS — The Operating System For High-Ticket HVAC (Private Beta)" },
       { name: "description", content: "Website, search rankings, CRM, jobs, and follow-up in one system. Built by a Mitsubishi Diamond Elite contractor who runs his own company on it." },
       { property: "og:title", content: "Trade OS — The Operating System For High-Ticket HVAC" },
       { property: "og:description", content: "Website, search rankings, CRM, jobs, and follow-up in one system. Built by a Mitsubishi Diamond Elite contractor who runs his own company on it." },
@@ -30,8 +30,8 @@ function Home() {
                 <span className="util presents">For Mini Split &amp; Variable-Speed Contractors</span>
                 <h1 className="display deco">The Operating System For High-Ticket HVAC</h1>
                 <p className="lede">Your website, your search rankings, your customer and job records, and an AI that knows your company — one system, one bill, built by a contractor who runs his own shop on it every day.</p>
-                <Button to="/apply" variant="coral">Apply For Your Market</Button>
-                <span className="btn-note">This is not for every HVAC contractor. I am looking for a specific one.<br />Limited slots per metro &mdash; most cities hold fewer than five.</span>
+                <Button to="/apply" variant="coral">Join The Waitlist</Button>
+                <span className="btn-note"><b>Trade-OS is in private beta and is not accepting new signups right now.</b><br />Join the waitlist and I'll reach out personally when your market opens.</span>
               </div>
             </div>
           </div>
@@ -39,6 +39,15 @@ function Home() {
 
       
         <div className="wrap">
+          <ChapterCard eyebrow={<>Where Things Stand</>} title={<>Private Beta</>} subtitle={<>Running in one company today. Opening market by market.</>} />
+
+          <div className="block">
+            <p>Trade-OS is a CRM and operating system for trades businesses: customers, jobs, estimates, equipment, follow-up, and an AI assistant that works from your own company records. Right now it runs a single HVAC company, mine, while the rough edges get sanded down.</p>
+            <p><b>New signups are closed during the beta.</b> If you want in when it opens, join the waitlist. You'll hear from me directly, not from a drip campaign.</p>
+          </div>
+
+          <Ornament />
+
           <ChapterCard eyebrow={<>The Whole Thing</>} title={<>Three Systems, One Bill</>} subtitle={<>Most contractors buy these from four vendors who never speak to each other.</>} />
       
           <div className="equation">
@@ -243,15 +252,16 @@ function Home() {
               </div>
               <div className="avail-foot util">Last updated [ Month DD, YYYY ]</div>
             </div>
-            <p className="reel-note">If your market shows a waiting list, apply anyway — lists move, and I'll tell you where you stand.</p>
+            <p className="reel-note">If your market shows a waiting list, join it anyway. Lists move, and I'll tell you where you stand.</p>
           </div>
         </Band>
       
         <div className="closing">
           <span className="util">If You're Still Reading</span>
           <h2 className="display deco-sm" style={{ marginTop: "14px" }}>Markets Fill Once, Then They're Closed</h2>
-          <p className="block" style={{ fontStyle: "italic" }}>A short application first. If it's not a fit, I'll tell you in a sentence and we'll both keep our afternoon.</p>
-          <Button to="/apply" variant="coral">Apply For Your Market</Button>
+          <p className="block" style={{ fontStyle: "italic" }}>Trade-OS is in private beta, so signups are closed for now. Get on the waitlist with a few details about your company. When your market opens I'll reach out myself, and if it's not a fit I'll tell you in a sentence.</p>
+          <Button to="/apply" variant="coral">Join The Waitlist</Button>
+          <p className="btn-note">Already a Trade-OS customer? <a href="https://app.trade-os.pro">Sign in here</a>.</p>
         </div>
     </main>
   );

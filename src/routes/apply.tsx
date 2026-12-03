@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Button } from "@/components/trade/Button";
@@ -7,10 +7,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/apply")({
   head: () => ({
     meta: [
-      { title: "Apply For Your Market — Trade OS" },
-      { name: "description", content: "Limited slots per metro. Tell me about your company and I will reply within a day." },
-      { property: "og:title", content: "Apply For Your Market — Trade OS" },
-      { property: "og:description", content: "Limited slots per metro. Tell me about your company and I will reply within a day." },
+      { title: "Join The Waitlist — Trade OS" },
+      { name: "description", content: "Trade-OS is in private beta. Join the waitlist and I will reach out when your market opens." },
+      { property: "og:title", content: "Join The Waitlist — Trade OS" },
+      { property: "og:description", content: "Trade-OS is in private beta. Join the waitlist and I will reach out when your market opens." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -55,7 +55,7 @@ function Apply() {
     try {
       const last = Number(window.localStorage.getItem(RATE_KEY) ?? 0);
       if (last && Date.now() - last < RATE_MS) {
-        setError("You just sent an application. Give it a minute before sending another.");
+        setError("You just joined the waitlist. Give it a minute before sending another.");
         return;
       }
     } catch {
@@ -124,15 +124,15 @@ function Apply() {
   return (
     <main>
       <div className="wrap">
-          <ChapterCard eyebrow={<>Final Chapter</>} title={<>Apply For Your Market</>} subtitle={<>Six questions. I answer every one personally.</>} />
+          <ChapterCard eyebrow={<>Private Beta</>} title={<>Join The Waitlist</>} subtitle={<>Signups are closed for now. A few questions so I know who's waiting.</>} />
       
           <div className="block">
-            <p style={{ textAlign: "center" }}>I read these myself and reply within a day. If it's not a fit I'll say so directly — you'll have your answer in a sentence instead of a sales sequence.</p>
+            <p style={{ textAlign: "center" }}>Trade-OS isn't taking new customers during the beta. I read every waitlist entry myself, and I'll reach out when your market opens. If it's not a fit I'll say so directly, in a sentence instead of a sales sequence.</p>
           </div>
 
           {sent ? (
             <div className="confirm-panel">
-              <p>Application received. I read these myself and reply within a day.</p>
+              <p>You're on the waitlist. I read every entry myself and will reach out when your market opens.</p>
             </div>
           ) : (
           <form className="formbox" onSubmit={handleSubmit} noValidate>
@@ -237,8 +237,9 @@ function Apply() {
             </div>
             <div style={{ textAlign: "center" }}>
               <Button variant="coral" type="submit" disabled={busy}>
-                {busy ? "Sending…" : "Send Application"}
+                {busy ? "Sending…" : "Join The Waitlist"}
               </Button>
+              <p className="form-legal">By joining you agree that Trade-OS may contact you about the beta. See the <Link to="/privacy">Privacy Policy</Link>.</p>
             </div>
           </form>
           )}
