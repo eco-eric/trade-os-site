@@ -1,0 +1,5 @@
+{
+  // Must match the Worker name in Cloudflare (Workers Builds rejects a mismatch).
+  // Nitro merges this into the generated .output/server/wrangler.json at build time.
+  "name": "trade-os-site"
+}
