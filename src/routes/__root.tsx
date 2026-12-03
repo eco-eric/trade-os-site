@@ -19,8 +19,17 @@ const CHAPTERS = [
   { to: "/proof", label: "The Proof" },
   { to: "/included", label: "What's Included" },
   { to: "/who", label: "Who It's For" },
-  { to: "/apply", label: "Apply" },
+  { to: "/apply", label: "Waitlist" },
 ] as const;
+
+function BetaStrip() {
+  return (
+    <div className="beta-strip util" role="status">
+      Private beta &middot; Not accepting new signups &middot;{" "}
+      <Link to="/apply">Join the waitlist</Link>
+    </div>
+  );
+}
 
 function Plate() {
   return (
@@ -53,10 +62,19 @@ function Colophon() {
       <p className="display fm">TRADE&nbsp;·&nbsp;OS</p>
       <p className="util">For mini split &amp; variable-speed contractors</p>
       <p className="util">Proven at Truficient · Dallas–Fort Worth · Tenant No. 1</p>
-      <p style={{ marginTop: "14px" }}>
+      <p className="footlinks">
         <Link className="footlink util" to="/pricing">
           What It Costs
         </Link>
+        <Link className="footlink util" to="/privacy">
+          Privacy Policy
+        </Link>
+        <a className="footlink util" href="https://app.trade-os.pro">
+          Customer Sign In
+        </a>
+      </p>
+      <p className="util" style={{ marginTop: "14px" }}>
+        &copy; {new Date().getFullYear()} Trade-OS
       </p>
     </footer>
   );
@@ -155,6 +173,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <BetaStrip />
       <Plate />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />

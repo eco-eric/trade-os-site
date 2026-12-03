@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WhoRouteImport } from './routes/who'
 import { Route as ProofRouteImport } from './routes/proof'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as IncludedRouteImport } from './routes/included'
 import { Route as ApplyRouteImport } from './routes/apply'
@@ -24,6 +25,11 @@ const WhoRoute = WhoRouteImport.update({
 const ProofRoute = ProofRouteImport.update({
   id: '/proof',
   path: '/proof',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/apply': typeof ApplyRoute
   '/included': typeof IncludedRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
   '/who': typeof WhoRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/apply': typeof ApplyRoute
   '/included': typeof IncludedRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
   '/who': typeof WhoRoute
 }
@@ -69,15 +77,31 @@ export interface FileRoutesById {
   '/apply': typeof ApplyRoute
   '/included': typeof IncludedRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
   '/who': typeof WhoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
+  fullPaths:
+    | '/'
+    | '/apply'
+    | '/included'
+    | '/pricing'
+    | '/privacy'
+    | '/proof'
+    | '/who'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
-  id: '__root__' | '/' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
+  to: '/' | '/apply' | '/included' | '/pricing' | '/privacy' | '/proof' | '/who'
+  id:
+    | '__root__'
+    | '/'
+    | '/apply'
+    | '/included'
+    | '/pricing'
+    | '/privacy'
+    | '/proof'
+    | '/who'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -85,6 +109,7 @@ export interface RootRouteChildren {
   ApplyRoute: typeof ApplyRoute
   IncludedRoute: typeof IncludedRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProofRoute: typeof ProofRoute
   WhoRoute: typeof WhoRoute
 }
@@ -103,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/proof'
       fullPath: '/proof'
       preLoaderRoute: typeof ProofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -141,6 +173,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApplyRoute: ApplyRoute,
   IncludedRoute: IncludedRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ProofRoute: ProofRoute,
   WhoRoute: WhoRoute,
 }
