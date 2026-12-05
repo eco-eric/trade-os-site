@@ -258,6 +258,7 @@ nav.chapters a.nav-cta{display:none;}
 
 /* ── columns ───────────────────────────────── */
 .sorter{display:grid;gap:16px;grid-template-columns:1fr;max-width:860px;margin:0 auto;}
+.block + .sorter{margin-top:32px;}
 .col-head{padding:14px 16px;text-align:left;}
 .col.yes .col-head{background:var(--ink);color:var(--yellow);}
 .col.no .col-head{background:var(--orange);color:var(--ink);}
