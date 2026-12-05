@@ -90,7 +90,7 @@ function CrmJobs() {
 
 function CrmRecord() {
   const feed: { app: string; text: string; when: string }[] = [
-    { app: "OttoPay", text: "Deposit invoice drafted, waiting on signature", when: "Today" },
+    { app: "OttoPay", text: "Deposit invoice drafted, waiting on your OK", when: "Today" },
     { app: "Email", text: "Estimate emailed, opened twice", when: "Yesterday" },
     { app: "RhoeFlow", text: "Load calc finished: 31,400 Btu/h cooling", when: "Mon" },
     { app: "WorkEdge", text: "14 photos from the walk-through", when: "Mon" },
@@ -278,6 +278,7 @@ function MessagingChat() {
           <div className="mk-say">
             <b>Bach</b>
             <span>Sí. El pedido llegó ayer y está en el estante 4.</span>
+            <span className="mk-tr">Translated: Yes. The order came in yesterday and it's on shelf 4.</span>
           </div>
         </div>
       </div>
