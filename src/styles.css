@@ -106,8 +106,15 @@ nav.chapters a.nav-cta{
 }
 nav.chapters a.nav-cta:hover{background:var(--yellow);}
 nav.chapters a.nav-cta[aria-current="page"]{background:var(--yellow);color:var(--ink);}
-.mark{display:none;}
+.plate-cta{
+  display:flex;align-items:center;min-height:40px;padding:6px 12px;
+  background:var(--orange);color:var(--ink);border-radius:var(--radius);text-decoration:none;
+}
+.plate-cta:hover{background:var(--yellow);}
+nav.chapters a.nav-cta{display:none;}
 @media(min-width:980px){
+  .plate-cta{display:none;}
+  nav.chapters a.nav-cta{display:flex;}
   .plate-inner{padding:8px 18px;}
   nav.chapters{width:auto;margin:0;padding:0;overflow:visible;}
 }

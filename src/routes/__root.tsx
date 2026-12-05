@@ -41,6 +41,9 @@ function Plate() {
         <Link className="display wordmark" to="/">
           TRADE<em>&nbsp;·&nbsp;</em>OS
         </Link>
+        <Link className="util plate-cta" to="/apply">
+          Request Invite
+        </Link>
         <nav className="chapters util" aria-label="Sections">
           {CHAPTERS.map((c) => (
             <Link
