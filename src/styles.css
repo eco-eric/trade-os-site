@@ -2,7 +2,7 @@
 @source "../src";
 
 /* ============================================================
-   TRADE OS — Copper Line.
+   TRADE OS — Copper Line with Blueprint type.
    Warm and premium: charcoal and poured concrete, copper line-set
    for action, brass for emphasis, patina green as the cool note.
    ============================================================ */
@@ -32,16 +32,16 @@
   --on-ok:#FFFFFF;
   --tint:#F8E8DC;
 
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-display:"Fraunces",Georgia,serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Oswald","Arial Narrow",sans-serif;
   --f-util:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --display-weight:700;
-  --display-case:none;
-  --display-track:-.01em;
-  --f-btn:var(--f-body);
-  --btn-weight:800;
-  --btn-case:none;
-  --btn-track:0;
+  --display-weight:600;
+  --display-case:uppercase;
+  --display-track:.01em;
+  --f-btn:var(--f-display);
+  --btn-weight:600;
+  --btn-case:uppercase;
+  --btn-track:.06em;
   --btn-size:18px;
 
   --radius:14px;
@@ -524,11 +524,12 @@ footer{flex-shrink:0;}
 .orn::after{right:-6px;}
 .wordmark{letter-spacing:.02em;}
 .wordmark::before{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);}
-.tableau h1{line-height:1;letter-spacing:-.02em;}
-.card h2,.closing h2{letter-spacing:-.02em;}
 .card .no::before,.card .no::after{border-radius:99px;}
 .pull{border-left:0;border-radius:var(--radius);box-shadow:inset 6px 0 0 var(--accent);}
 .exhibit,.eq-panel,.bignum{border-top-color:var(--accent);}
 .formbox,.confirm-panel{border-top-width:3px;}
 .short,.reel{border-radius:var(--radius);}
 .st{border-radius:99px;}
+
+/* ── blueprint type details ────────────────── */
+.reel-strip,.beta-badge{font-weight:700;}
