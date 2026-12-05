@@ -16,6 +16,7 @@ import { Button } from "@/components/trade/Button";
 
 const CHAPTERS = [
   { to: "/", label: "Home" },
+  { to: "/apps", label: "The Apps" },
   { to: "/proof", label: "The Proof" },
   { to: "/included", label: "What's Included" },
   { to: "/who", label: "Who It's For" },
@@ -71,6 +72,10 @@ function Colophon() {
       <p style={{ marginTop: "14px" }}>
         <Link className="footlink util" to="/pricing">
           What It Costs
+        </Link>
+        {" "}
+        <Link className="footlink util" to="/how-it-connects">
+          How The Apps Connect
         </Link>
       </p>
     </footer>
