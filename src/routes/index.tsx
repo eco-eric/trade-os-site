@@ -5,6 +5,16 @@ import { Button } from "@/components/trade/Button";
 import { Band } from "@/components/trade/Band";
 import { VideoSlot } from "@/components/trade/VideoSlot";
 
+const APPS = [
+  { name: "Trade OS CRM", text: "Customers, jobs, and estimates in one place. The home base every other app connects to." },
+  { name: "Bach, The AI Assistant", text: "Talk to it and it runs the other apps for you, from setting up connections to building estimates." },
+  { name: "WorkEdge Pro", text: "Field jobs and equipment, with a shared library of manuals and submittals so nobody uploads the same file twice." },
+  { name: "OttoPay", text: "Invoices, payments, and the company's books." },
+  { name: "RhoeFlow", text: "Load calculations, duct design, and homeowner reports." },
+  { name: "Trade OS Messaging", text: "Team chat with English and Spanish translation, plus business calls and texts logged to the CRM." },
+  { name: "Trade OS Email", text: "Gmail inside Trade OS, so important emails are sent and tracked from the CRM." },
+  { name: "Trade OS Phone App", text: "The office tools on an iPhone, plus a tech app that pulls up the job's equipment and saves troubleshooting to the job." },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,7 +78,19 @@ function Home() {
             <p>Your website knows which jobs you actually did, so it writes about them. Your CRM knows which search brought the lead, so you can finally see what marketing is worth. The brain has read all of it, so it can tell you which 2023 installs are due for service and draft the follow-up.</p>
             <p>Assembled from separate vendors, none of that happens — and you become the integration layer, on nights and weekends.</p>
           </div>
-      
+
+          <ChapterCard eyebrow={<>In Beta Testing Now</>} title={<>Eight Apps, One System</>} subtitle={<>Every app runs off the same customer and job records.</>} />
+
+          <div className="apps">
+            {APPS.map((app, i) => (
+              <div className="app-card" key={app.name}>
+                <span className="util app-no">{String(i + 1).padStart(2, "0")}</span>
+                <b className="display">{app.name}</b>
+                <p>{app.text}</p>
+              </div>
+            ))}
+          </div>
+
           <Ornament />
         </div>
       
