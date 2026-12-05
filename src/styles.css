@@ -582,6 +582,11 @@ footer{flex-shrink:0;}
 .app-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;max-width:1000px;margin:40px auto 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
 .app-pager a{color:var(--accent-ink);text-decoration:none;}
 .app-pager a:hover{color:var(--accent);}
+@media (max-width:640px){
+  .app-pager{display:grid;grid-template-columns:1fr 1fr;}
+  .app-pager a:nth-child(2){grid-column:1 / -1;grid-row:2;text-align:center;}
+  .app-pager a:nth-child(3){text-align:right;}
+}
 
 /* hub diagram on /how-it-connects */
 .hub{position:relative;max-width:1000px;margin:0 auto 48px;display:grid;gap:16px;}
