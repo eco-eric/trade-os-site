@@ -7,9 +7,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/apply")({
   head: () => ({
     meta: [
-      { title: "Apply For Your Market — Trade OS" },
+      { title: "Request An Invite — Trade OS" },
       { name: "description", content: "Limited slots per metro. Tell me about your company and I will reply within a day." },
-      { property: "og:title", content: "Apply For Your Market — Trade OS" },
+      { property: "og:title", content: "Request An Invite — Trade OS" },
       { property: "og:description", content: "Limited slots per metro. Tell me about your company and I will reply within a day." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -124,7 +124,7 @@ function Apply() {
   return (
     <main>
       <div className="wrap">
-          <ChapterCard eyebrow={<>Final Chapter</>} title={<>Apply For Your Market</>} subtitle={<>Six questions. I answer every one personally.</>} />
+          <ChapterCard eyebrow={<>Currently In Beta Testing</>} title={<>Request An Invite</>} subtitle={<>Six questions. I answer every one personally.</>} />
       
           <div className="block">
             <p style={{ textAlign: "center" }}>I read these myself and reply within a day. If it's not a fit I'll say so directly — you'll have your answer in a sentence instead of a sales sequence.</p>
@@ -132,7 +132,7 @@ function Apply() {
 
           {sent ? (
             <div className="confirm-panel">
-              <p>Application received. I read these myself and reply within a day.</p>
+              <p>Invite request received. I read these myself and reply within a day.</p>
             </div>
           ) : (
           <form className="formbox" onSubmit={handleSubmit} noValidate>
@@ -237,7 +237,7 @@ function Apply() {
             </div>
             <div style={{ textAlign: "center" }}>
               <Button variant="coral" type="submit" disabled={busy}>
-                {busy ? "Sending…" : "Send Application"}
+                {busy ? "Sending…" : "Request An Invite"}
               </Button>
             </div>
           </form>

@@ -98,7 +98,7 @@ function Who() {
           </div>
       
           <div className="block" style={{ marginTop: "26px", textAlign: "center" }}>
-            <Button to="/apply" variant="coral">Apply For Your Market</Button>
+            <Button to="/apply" variant="coral">Request An Invite</Button>
           </div>
         </div>
     </main>

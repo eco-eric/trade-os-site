@@ -27,10 +27,11 @@ function Home() {
           <div className="wrap">
             <div className="frame-ring">
               <div className="frame tableau-box">
+                <span className="util beta-badge">Currently In Beta Testing</span>
                 <span className="util presents">For Mini Split &amp; Variable-Speed Contractors</span>
                 <h1 className="display deco">The Operating System For High-Ticket HVAC</h1>
                 <p className="lede">Your website, your search rankings, your customer and job records, and an AI that knows your company — one system, one bill, built by a contractor who runs his own shop on it every day.</p>
-                <Button to="/apply" variant="coral">Apply For Your Market</Button>
+                <Button to="/apply" variant="coral">Request An Invite</Button>
                 <span className="btn-note">This is not for every HVAC contractor. I am looking for a specific one.<br />Limited slots per metro &mdash; most cities hold fewer than five.</span>
               </div>
             </div>
@@ -251,7 +252,7 @@ function Home() {
           <span className="util">If You're Still Reading</span>
           <h2 className="display deco-sm" style={{ marginTop: "14px" }}>Markets Fill Once, Then They're Closed</h2>
           <p className="block" style={{ fontStyle: "italic" }}>A short application first. If it's not a fit, I'll tell you in a sentence and we'll both keep our afternoon.</p>
-          <Button to="/apply" variant="coral">Apply For Your Market</Button>
+          <Button to="/apply" variant="coral">Request An Invite</Button>
         </div>
     </main>
   );
