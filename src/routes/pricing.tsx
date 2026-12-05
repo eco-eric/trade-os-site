@@ -221,7 +221,7 @@ function Pricing() {
           </p>
           <div style={{ textAlign: "center" }}>
             <Button to="/apply" variant="coral">
-              Apply For Your Market
+              Request An Invite
             </Button>
           </div>
           <p style={{ textAlign: "center", fontStyle: "italic", marginTop: "14px" }}>
