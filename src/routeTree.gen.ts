@@ -15,6 +15,9 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as IncludedRouteImport } from './routes/included'
 import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HowItConnectsRouteImport } from './routes/how-it-connects'
+import { Route as AppsIndexRouteImport } from './routes/apps/index'
+import { Route as AppsSlugRouteImport } from './routes/apps/$slug'
 
 const WhoRoute = WhoRouteImport.update({
   id: '/who',
@@ -46,9 +49,27 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowItConnectsRoute = HowItConnectsRouteImport.update({
+  id: '/how-it-connects',
+  path: '/how-it-connects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsIndexRoute = AppsIndexRouteImport.update({
+  id: '/apps/',
+  path: '/apps/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsSlugRoute = AppsSlugRouteImport.update({
+  id: '/apps/$slug',
+  path: '/apps/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/apps': typeof AppsIndexRoute
+  '/apps/$slug': typeof AppsSlugRoute
+  '/how-it-connects': typeof HowItConnectsRoute
   '/apply': typeof ApplyRoute
   '/included': typeof IncludedRoute
   '/pricing': typeof PricingRoute
@@ -57,6 +78,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/apps': typeof AppsIndexRoute
+  '/apps/$slug': typeof AppsSlugRoute
+  '/how-it-connects': typeof HowItConnectsRoute
   '/apply': typeof ApplyRoute
   '/included': typeof IncludedRoute
   '/pricing': typeof PricingRoute
@@ -66,6 +90,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/apps/': typeof AppsIndexRoute
+  '/apps/$slug': typeof AppsSlugRoute
+  '/how-it-connects': typeof HowItConnectsRoute
   '/apply': typeof ApplyRoute
   '/included': typeof IncludedRoute
   '/pricing': typeof PricingRoute
@@ -74,14 +101,17 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
+  fullPaths: '/' | '/apps' | '/apps/$slug' | '/how-it-connects' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
-  id: '__root__' | '/' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
+  to: '/' | '/apps' | '/apps/$slug' | '/how-it-connects' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
+  id: '__root__' | '/' | '/apps/' | '/apps/$slug' | '/how-it-connects' | '/apply' | '/included' | '/pricing' | '/proof' | '/who'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppsIndexRoute: typeof AppsIndexRoute
+  AppsSlugRoute: typeof AppsSlugRoute
+  HowItConnectsRoute: typeof HowItConnectsRoute
   ApplyRoute: typeof ApplyRoute
   IncludedRoute: typeof IncludedRoute
   PricingRoute: typeof PricingRoute
@@ -91,6 +121,27 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/how-it-connects': {
+      id: '/how-it-connects'
+      path: '/how-it-connects'
+      fullPath: '/how-it-connects'
+      preLoaderRoute: typeof HowItConnectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps/': {
+      id: '/apps/'
+      path: '/apps'
+      fullPath: '/apps'
+      preLoaderRoute: typeof AppsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps/$slug': {
+      id: '/apps/$slug'
+      path: '/apps/$slug'
+      fullPath: '/apps/$slug'
+      preLoaderRoute: typeof AppsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/who': {
       id: '/who'
       path: '/who'
@@ -138,6 +189,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppsIndexRoute: AppsIndexRoute,
+  AppsSlugRoute: AppsSlugRoute,
+  HowItConnectsRoute: HowItConnectsRoute,
   ApplyRoute: ApplyRoute,
   IncludedRoute: IncludedRoute,
   PricingRoute: PricingRoute,
