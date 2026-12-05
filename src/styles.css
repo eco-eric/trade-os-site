@@ -228,6 +228,7 @@ nav.chapters a.nav-cta{display:none;}
 /* ── exhibits ──────────────────────────────── */
 .exhibits{display:grid;gap:14px;grid-template-columns:1fr 1fr;max-width:860px;margin:0 auto;}
 .exhibit{padding:20px 16px;text-align:left;border-top:5px solid var(--orange);}
+@media(max-width:719px){.exhibit:last-child:nth-child(even){grid-column:1 / -1;}}
 .exhibit.wide{grid-column:1 / -1;background:var(--ink);color:var(--white);border-color:var(--ink);border-top-color:var(--yellow);}
 .exhibit .tag{display:block;color:var(--orange-deep);margin-bottom:8px;}
 .exhibit.wide .tag{color:var(--yellow);}
