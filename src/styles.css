@@ -393,3 +393,20 @@ footer{flex-shrink:0;}
 }
 
 .req{color:var(--coral-ink);}
+
+/* ── beta strip + footer links ─────────────── */
+.beta-strip{background:var(--ink);color:var(--mustard);text-align:center;padding:9px 18px;}
+.beta-strip a{color:var(--cream);}
+.footlinks{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;}
+
+/* ── legal prose ───────────────────────────── */
+.legal{max-width:680px;margin:0 auto;padding:0 4px;}
+.legal h3{font-family:"Jost",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:17px;margin:30px 0 10px;}
+.legal p,.legal li{font-size:16.5px;line-height:1.62;}
+.legal p{margin:0 0 14px;}
+.legal ul{margin:0 0 14px;padding-left:22px;list-style:disc;}
+.legal li{margin-bottom:6px;}
+.legal a{color:var(--teal-deep);}
+.draft-note{border:var(--rule) solid var(--ink);background:var(--mustard);padding:12px 14px;margin:0 auto 26px;max-width:680px;font-size:15.5px;}
+.form-legal{text-align:center;font-size:14.5px;font-style:italic;margin:14px 0 0;}
+.form-legal a{color:var(--teal-deep);}
