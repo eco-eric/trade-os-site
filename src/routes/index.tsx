@@ -1,268 +1,309 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ChapterCard } from "@/components/trade/ChapterCard";
-import { Ornament } from "@/components/trade/Ornament";
-import { Button } from "@/components/trade/Button";
-import { Band } from "@/components/trade/Band";
-import { VideoSlot } from "@/components/trade/VideoSlot";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
+const TITLE = "Trade OS: run the whole shop from one panel";
+const DESC =
+  "The operating system for HVAC and trade companies. CRM, payments, the field app, job photos and load calcs share one login, one customer and one job. Private beta, HVAC first.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Trade-OS — The Operating System For High-Ticket HVAC (Private Beta)" },
-      { name: "description", content: "Website, search rankings, CRM, jobs, and follow-up in one system. Built by a Mitsubishi Diamond Elite contractor who runs his own company on it." },
-      { property: "og:title", content: "Trade OS — The Operating System For High-Ticket HVAC" },
-      { property: "og:description", content: "Website, search rankings, CRM, jobs, and follow-up in one system. Built by a Mitsubishi Diamond Elite contractor who runs his own company on it." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:url", content: "https://trade-os.pro/" },
     ],
   }),
   component: Home,
 });
 
+const BREAKERS: { n: string; d: string; off?: boolean }[] = [
+  { n: "CRM", d: "Leads, jobs, estimates" },
+  { n: "OttoPay", d: "Invoices & payments" },
+  { n: "Connect", d: "Field app & phones" },
+  { n: "WorkEdge", d: "Photos & job memory" },
+  { n: "RhoeFlow", d: "Manual J · S · D" },
+  { n: "Social Studio", d: "Posts & reviews" },
+  { n: "QuickBooks", d: "Connector", off: true },
+  { n: "Stripe", d: "Connector", off: true },
+];
+
+const FLOW = [
+  { app: "Connect", h: "Call", p: "Business line rings the team with the customer on screen." },
+  { app: "CRM", h: "Book", p: "Visit lands on the board, calendar and map." },
+  { app: "WorkEdge", h: "Capture", p: "Photos filed by job; nameplates read automatically." },
+  { app: "RhoeFlow", h: "Size", p: "Manual J load calc from the photos and floor plan." },
+  { app: "CRM", h: "Estimate", p: "Your pricing and equipment catalog, built in minutes." },
+  { app: "OttoPay", h: "Get paid", p: "Invoice by text, card or bank, reminders handled." },
+];
+
+const APPS = [
+  {
+    c: "#D9822B",
+    tag: "Office",
+    h: "CRM",
+    p: "Leads, pipeline, jobs board, calendar, map and estimates with your own pricing.",
+  },
+  {
+    c: "#43D17A",
+    tag: "Money",
+    h: "OttoPay",
+    p: "Invoices by text or email, card and bank payments, reminders, card on file.",
+  },
+  {
+    c: "#4EA8FF",
+    tag: "Field",
+    h: "Connect",
+    p: "The crew's app: today's jobs, directions, tech help with Bach, and the business phone line.",
+  },
+  {
+    c: "#F2C14E",
+    tag: "Field",
+    h: "WorkEdge",
+    p: "Job photos and videos filed by job, nameplate reads, shareable reports.",
+  },
+  {
+    c: "#6FD3D3",
+    tag: "Engineering",
+    h: "RhoeFlow",
+    p: "Manual J, S and D from photos and a traced floor plan, in plain language.",
+  },
+  {
+    c: "#E879A6",
+    tag: "Marketing",
+    h: "Social Studio",
+    p: "Posts and review requests from real finished jobs.",
+  },
+];
+
 function Home() {
   return (
     <main>
-      <section className="tableau">
-          <div className="wrap">
-            <div className="frame-ring">
-              <div className="frame tableau-box">
-                <span className="util presents">For Mini Split &amp; Variable-Speed Contractors</span>
-                <h1 className="display deco">The Operating System For High-Ticket HVAC</h1>
-                <p className="lede">Your website, your search rankings, your customer and job records, and an AI that knows your company — one system, one bill, built by a contractor who runs his own shop on it every day.</p>
-                <Button to="/apply" variant="coral">Join The Waitlist</Button>
-                <span className="btn-note"><b>Trade-OS is in private beta and is not accepting new signups right now.</b><br />Join the waitlist and I'll reach out personally when your market opens.</span>
-              </div>
+      <div className="wrap">
+        <div className="hero">
+          <div>
+            <div className="tag">
+              <span className="dot" />
+              <span className="mono">Private beta · HVAC first</span>
             </div>
+            <h1>
+              Run the whole shop from <em>one panel.</em>
+            </h1>
+            <p className="lead">
+              Trade OS is the operating system for HVAC and trade companies. CRM, payments, the
+              field app, job photos and load calcs share one login, one customer and one job. Bach,
+              your AI, watches every circuit.
+            </p>
+            <div className="hero-actions">
+              <Link className="btn btn-p" to="/apply">
+                Join the waitlist →
+              </Link>
+              <a className="btn btn-g" href="#how">
+                See how it&rsquo;s wired
+              </a>
+            </div>
+            <p className="mono hero-note">
+              We&rsquo;re in private beta and not taking new signups yet.
+            </p>
+          </div>
+
+          <div
+            className="box"
+            aria-label="Illustration: Trade OS apps as breakers on one electrical panel"
+          >
+            <div className="head">
+              <span className="mono">Main panel · Your shop</span>
+              <span className="mono" style={{ color: "var(--live)" }}>
+                ● All circuits live
+              </span>
+            </div>
+            <div className="rows">
+              <div className="bus" />
+              {BREAKERS.map((b, i) => (
+                <div key={b.n} className={`brk${i % 2 ? " r" : ""}${b.off ? " off" : ""}`}>
+                  <span className="sw" />
+                  <div>
+                    <div className="n">{b.n}</div>
+                    <div className="d">{b.d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="main-brk">
+              <div className="av">B</div>
+              <div>
+                <div className="n">Bach · main breaker</div>
+                <div className="d">Sees every job. Sends the next move.</div>
+              </div>
+              <span className="mono amp">200A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="trust-wrap">
+        <div className="wrap trust">
+          <span className="mono">Built inside a working HVAC company</span>
+          <span>Truficient Heating &amp; Air</span>
+          <span>Dallas&ndash;Fort Worth</span>
+          <span>Reads Mitsubishi DSB quotes</span>
+        </div>
+      </div>
+
+      <section className="wrap section" id="how">
+        <div className="mono kick">01 · The problem</div>
+        <h2>Six apps that never talk. You end up being the wire.</h2>
+        <p className="sub">
+          A CRM here, invoicing there, photos on a tech&rsquo;s phone, pricing in a spreadsheet.
+          Trade OS replaces the tangle with one panel every app plugs into.
+        </p>
+        <div className="grid3">
+          <div className="card">
+            <div className="ic">01</div>
+            <h3>One customer, one job</h3>
+            <p>
+              Every app reads the same record. No re-typing addresses, no lost photos, no
+              &ldquo;which version is right&rdquo;.
+            </p>
+          </div>
+          <div className="card">
+            <div className="ic">02</div>
+            <h3>Plug in what you use</h3>
+            <p>
+              QuickBooks, Stripe, Google and supplier price lists dock as connectors. Nothing to rip
+              out.
+            </p>
+          </div>
+          <div className="card">
+            <div className="ic">03</div>
+            <h3>Owner holds the key</h3>
+            <p>
+              Your back office sets users, roles and what the AI may do. Techs never configure
+              anything.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section bach" id="bach">
+        <div>
+          <div className="mono kick">02 · Bach</div>
+          <h2>An AI that knows your jobs, not just your inbox.</h2>
+          <p className="sub">
+            Bach sits at the center of the panel. Information flows in from every app; Bach sends
+            action back out, and asks before anything that touches a customer or money.
+          </p>
+        </div>
+        <div className="chat">
+          <span className="mono chat-label">Example conversation</span>
+          <div className="msg">
+            <div className="who">
+              <div className="av">B</div>
+              <b>Bach</b>
+              <span className="mono" style={{ marginLeft: "auto" }}>
+                6:42 AM
+              </span>
+            </div>
+            Three no-cool calls came in overnight. I booked two for this morning. Mike&rsquo;s truck
+            already has the 3-ton condenser for the Plano install.
+            <div className="acts">
+              <span>Approve estimate · 4512 Elm</span>
+              <span>Call customer</span>
+              <span>Later</span>
+            </div>
+          </div>
+          <div className="msg me">Text the Elm St customer that we&rsquo;ll be there by 10.</div>
+          <div className="msg">
+            <div className="who">
+              <div className="av">B</div>
+              <b>Bach</b>
+            </div>
+            Drafted. It goes out from your business line once you approve.
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <div className="mono kick">03 · One job, end to end</div>
+        <h2>From the first ring to money in the bank.</h2>
+        <div className="flow">
+          {FLOW.map((f) => (
+            <div className="st" key={f.h}>
+              <div className="mono">{f.app}</div>
+              <h4>{f.h}</h4>
+              <p>{f.p}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap section" id="apps">
+        <div className="mono kick">04 · The circuits</div>
+        <h2>Six apps. One panel.</h2>
+        <p className="sub">
+          Turn on what you need. Every app shares the same customers, jobs, people and login.
+        </p>
+        <div className="apps">
+          {APPS.map((a) => (
+            <div className="app" key={a.h}>
+              <div className="i" style={{ background: a.c }} />
+              <span className="mono">{a.tag}</span>
+              <h3>{a.h}</h3>
+              <p>{a.p}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="paper" id="hvac">
+        <section className="wrap section">
+          <div className="mono kick">05 · Speaks HVAC</div>
+          <h2>Made for the shop that runs no-cool calls in July.</h2>
+          <div className="hv">
+            <div>
+              <b>Manual J</b>
+              <span>Room-by-room load calcs, not rule-of-thumb tonnage.</span>
+            </div>
+            <div>
+              <b>Nameplates</b>
+              <span>Model and serial pulled from a photo.</span>
+            </div>
+            <div>
+              <b>Agreements</b>
+              <span>Maintenance contracts that renew themselves.</span>
+            </div>
+            <div>
+              <b>Surge-ready</b>
+              <span>Bach triages the 100° week so you don&rsquo;t.</span>
+            </div>
+          </div>
+          <div className="origin">
+            <span className="mono pill">
+              Truficient Heating &amp; Air · Dallas&ndash;Fort Worth
+            </span>
+            <h3>Built inside a working HVAC company, not a software office.</h3>
+            <p>
+              Trade OS runs Truficient every day: the calls, the installs, the estimates and the
+              invoices. Every feature has to survive a real July before it ships to anyone else.
+            </p>
           </div>
         </section>
+      </div>
 
-      
-        <div className="wrap">
-          <ChapterCard eyebrow={<>Where Things Stand</>} title={<>Private Beta</>} subtitle={<>Running in one company today. Opening market by market.</>} />
-
-          <div className="block">
-            <p>Trade-OS is a CRM and operating system for trades businesses: customers, jobs, estimates, equipment, follow-up, and an AI assistant that works from your own company records. Right now it runs a single HVAC company, mine, while the rough edges get sanded down.</p>
-            <p><b>New signups are closed during the beta.</b> If you want in when it opens, join the waitlist. You'll hear from me directly, not from a drip campaign.</p>
-          </div>
-
-          <Ornament />
-
-          <ChapterCard eyebrow={<>The Whole Thing</>} title={<>Three Systems, One Bill</>} subtitle={<>Most contractors buy these from four vendors who never speak to each other.</>} />
-      
-          <div className="equation">
-            <div className="eq-panel">
-              <span className="util eq-no">Part One</span>
-              <b className="display">Website<br />&amp; Search</b>
-              <p>Built to win the specialty searches — ductless, variable-speed, equipment and model numbers, neighborhood by neighborhood. Published on a schedule, not once and abandoned.</p>
-            </div>
-            <div className="eq-plus display" aria-hidden="true">+</div>
-            <div className="eq-panel">
-              <span className="util eq-no">Part Two</span>
-              <b className="display">Customers<br />&amp; Jobs</b>
-              <p>Every customer, address, install, serial number, warranty, and maintenance agreement in one record. Estimates, invoicing, and field documentation attached to the job.</p>
-            </div>
-            <div className="eq-plus display" aria-hidden="true">+</div>
-            <div className="eq-panel">
-              <span className="util eq-no">Part Three</span>
-              <b className="display">The Company<br />Brain</b>
-              <p>An AI that has read every job, note, photo, and conversation in your company — and can answer questions about them in plain English.</p>
-            </div>
-          </div>
-      
-          <div className="pull">Each piece makes the others worth more.<br />That's the part you can't buy separately.</div>
-      
-          <div className="block">
-            <p>Your website knows which jobs you actually did, so it writes about them. Your CRM knows which search brought the lead, so you can finally see what marketing is worth. The brain has read all of it, so it can tell you which 2023 installs are due for service and draft the follow-up.</p>
-            <p>Assembled from separate vendors, none of that happens — and you become the integration layer, on nights and weekends.</p>
-          </div>
-      
-          <Ornament />
+      <section className="wrap section">
+        <div className="cta">
+          <div className="mono kick">Private beta</div>
+          <h2>Wire your shop into Trade OS.</h2>
+          <p className="sub">
+            We&rsquo;re not taking new signups during the beta. Join the waitlist and we&rsquo;ll
+            reach out when we open up, HVAC companies in Texas first.
+          </p>
+          <Link className="btn btn-p" to="/apply">
+            Join the waitlist →
+          </Link>
+          <p className="mono">No pricing yet · No card needed · We read every entry</p>
         </div>
-      
-        <Band variant="cream-2">
-          <div className="wrap">
-            <ChapterCard eyebrow={<>The Numbers</>} title={<>One Company. One Quarter.</>} subtitle={<>My own HVAC company, running this system. Not a case study I bought.</>} />
-      
-            <div className="bignums">
-              <div className="bignum"><b>429</b><span className="util">Clicks</span></div>
-              <div className="bignum"><b>47.3K</b><span className="util">Impressions</span></div>
-              <div className="bignum bignum--hero"><b>$600K</b><span className="util">Booked &amp; Sold</span></div>
-            </div>
-      
-            <div className="chartbox">
-              <div className="chart-head">
-                <span className="util">Google Search Console · Truficient · Apr 25 &rarr; Jul 24, 2026</span>
-              </div>
-              <svg className="chart" viewBox="0 0 600 230" role="img" aria-label="Clicks and impressions rising over three months">
-                <line className="grid" x1="40" y1="40" x2="580" y2="40" />
-                <line className="grid" x1="40" y1="90" x2="580" y2="90" />
-                <line className="grid" x1="40" y1="140" x2="580" y2="140" />
-                <line className="grid" x1="40" y1="190" x2="580" y2="190" />
-                <polyline className="series-imp" points="40,168 60,158 80,172 100,150 120,162 140,142 160,155 180,135 200,148 220,125 240,140 260,115 280,130 300,105 320,122 340,95 360,112 380,82 400,100 420,70 440,90 460,58 480,80 500,45 520,68 540,32 560,55 580,25" />
-                <polyline className="series-clk" points="40,182 60,175 80,186 100,170 120,178 140,165 160,176 180,160 200,168 220,155 240,166 260,150 280,160 300,145 320,155 340,138 360,150 380,130 400,142 420,118 440,132 460,105 480,125 500,92 520,112 540,78 560,100 580,68" />
-                <line className="axis" x1="40" y1="200" x2="580" y2="200" />
-              </svg>
-              <div className="chart-key">
-                <span><i className="k-imp"></i>Impressions</span>
-                <span><i className="k-clk"></i>Clicks</span>
-              </div>
-            </div>
-            <p className="reel-note">Slot for the live Search Console screen recording. The curve steepens at the right edge — that's the compounding, not a seasonal bump.</p>
-      
-            <div className="pull" style={{ background: "var(--mustard)" }}>Higher revenue per lead.<br />And the kind of lead you actually want.</div>
-      
-            <div className="chartbox">
-              <div className="chart-head"><span className="util">Jobs Booked From Search · Last Quarter</span></div>
-              <div className="bars">
-                <div className="bar-row"><span className="bar-lab">Multi-zone install</span><div className="bar b1" style={{ width: "92%" }}><b>$38,000</b></div></div>
-                <div className="bar-row"><span className="bar-lab">Whole-home ductless</span><div className="bar b2" style={{ width: "85%" }}><b>$35,000</b></div></div>
-                <div className="bar-row"><span className="bar-lab">[ Job three ]</span><div className="bar b3" style={{ width: "66%" }}><b>$27,000</b></div></div>
-                <div className="bar-row"><span className="bar-lab">[ Job four ]</span><div className="bar b4" style={{ width: "54%" }}><b>$22,000</b></div></div>
-                <div className="bar-row"><span className="bar-lab">[ Job five ]</span><div className="bar b1" style={{ width: "44%" }}><b>$18,000</b></div></div>
-              </div>
-              <div className="chart-foot util">Plus the rest of the quarter &mdash; roughly $600,000 contracted</div>
-            </div>
-            <p className="reel-note">Two of these are real jobs. Fill the rest from your own pipeline before this goes live.</p>
-          </div>
-        </Band>
-      
-        <div className="wrap">
-          <ChapterCard eyebrow={<>The Secret Sauce</>} title={<>Two Kinds Of Lead</>} subtitle={<>They cost about the same to generate. They are not worth the same.</>} />
-      
-          <div className="leadcompare">
-            <div className="lead-col lead-col--bad">
-              <div className="lead-head"><span className="util">What Most HVAC Sites Chase</span></div>
-              <div className="lead-fig"><b>$150–$8,000</b><span className="util">Typical Ticket</span></div>
-              <ul>
-                <li><b>Searched</b> “ac repair near me”</li>
-                <li><b>Spent</b> four minutes deciding</li>
-                <li><b>Called</b> three companies</li>
-                <li><b>Comparing</b> price</li>
-                <li><b>Wants</b> it fixed today, cheap</li>
-                <li><b>Loyalty</b> until someone's $40 cheaper</li>
-              </ul>
-            </div>
-            <div className="lead-col lead-col--good">
-              <div className="lead-head"><span className="util">What This System Attracts</span></div>
-              <div className="lead-fig"><b>$15,000–$40,000+</b><span className="util">Typical Ticket</span></div>
-              <ul>
-                <li><b>Searched</b> “mitsubishi hyper heat vs daikin”</li>
-                <li><b>Spent</b> three weeks researching</li>
-                <li><b>Called</b> one or two companies</li>
-                <li><b>Comparing</b> expertise</li>
-                <li><b>Wants</b> it done right, in a house they're keeping</li>
-                <li><b>Loyalty</b> maintenance plan, referrals, the next zone</li>
-              </ul>
-            </div>
-          </div>
-      
-          <div className="block" style={{ marginTop: "26px" }}>
-            <p><b>This is the whole idea.</b> The content attracts the second customer. The system captures them, tracks where they came from, and follows up without you remembering to. Then it turns the finished job into the next page that attracts the next one.</p>
-            <p>Marketing that brings the wrong customer, or a CRM with nothing feeding it, each get you halfway. Together they compound. That's the part you cannot assemble from four vendors.</p>
-          </div>
-      
-          <Ornament />
-        </div>
-      
-        <div className="wrap">
-          <ChapterCard eyebrow={<>Important</>} title={<>Built For One Niche, Deliberately</>} subtitle={<>It is very good at one thing and useless at everything else.</>} />
-      
-          <div className="block">
-            <p>I install mini splits, ductless, and variable-speed systems. Every page this system publishes is written for that customer — the homeowner comparing Mitsubishi against Daikin, asking about Manual J, planning a five-figure project in a house they intend to keep.</p>
-            <p>That's a genuinely profitable niche. High ticket, short sales cycle, and self-qualifying, because nobody researches mini splits by accident. It's also underserved in search, which is why a small company like mine could get in front of it inside a year.</p>
-            <p><b>But if you win work by being the low bid on a 14 SEER changeout, this won't do anything for you.</b> That customer isn't searching for what this ranks for. If that's the company you're building, we're not your company — and I'd rather say it now than take your money for four months.</p>
-      
-            <details style={{ marginTop: "22px" }}>
-              <summary>The longer version of who I'm looking for<span></span></summary>
-              <div className="answer">
-                <p style={{ marginTop: "0" }}><b>We're not an agency</b> — though let's be clear, there is a monthly. Anyone telling you search is a one-time cost is lying to you. Content gets researched, written, reviewed, and published month after month or the rankings go backward. That work is most of what you're paying for and it never stops. The difference is who's doing it: not an account manager who's never seen a line set, but a contractor still running this on his own company.</p>
-                <p><b>What I won't promise you.</b> No emergency dispatch. No after-hours lead flow. No volume of $79 service calls. That's a real business, it's just not this one, and pretending otherwise would waste your year.</p>
-                <p><b>On timing.</b> Judge this at six months, not thirty days. My own site had a ten-year-old domain behind it and still took longer than that to compound. Anyone promising you page one in ninety days is either lying or about to do something you'll pay for later.</p>
-                <p><b>On answering the phone.</b> This goes in the agreement plainly: if leads sit unanswered, we end it. Not as a threat — unworked leads make the system look like it failed, and I'm building this on numbers that have to stay honest.</p>
-                <p style={{ marginBottom: "0" }}><b>Why the slots are limited.</b> Each metro holds a small number, sized to the market — in most cities fewer than five. Two contractors in one city competing for the same searches means I'm working against myself. Leads are never resold, never shared, never sent to two people. That only holds if the number stays small.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      
-        <div className="wrap">
-          <VideoSlot
-            title={<>Reel One &mdash; Who This Is And Isn&rsquo;t For</>}
-            runtime={<>Runtime 1:30</>}
-            strip={<>Embed: the lead video</>}
-          />
-
-          <p className="reel-note">Thumbnail: Eric on camera, plain text overlay — “If you win on price, this isn't for you.”</p>
-      
-          <ChapterCard eyebrow={<>In Brief</>} title={<>The Shorts</>} subtitle={<>Two minutes each. Watch whichever applies to you.</>} />
-          <p className="pan-hint util">&larr; Slide to pan across &rarr;</p>
-        </div>
-      
-        <div className="pan">
-          <article className="short">
-            <div className="short-screen"><span className="label">Search Is<br />Changing</span><div className="play short-play"></div></div>
-            <div className="short-cap">Asking three AIs for a Dallas mini split contractor — live, logged out.</div>
-          </article>
-          <article className="short">
-            <div className="short-screen"><span className="label">The<br />$38,000<br />Job</span><div className="play short-play"></div></div>
-            <div className="short-cap">One search, one page, one install. Start to invoice.</div>
-          </article>
-          <article className="short">
-            <div className="short-screen"><span className="label">Inside<br />Search<br />Console</span><div className="play short-play"></div></div>
-            <div className="short-cap">My real account. Sorted live. Nothing prepared.</div>
-          </article>
-          <article className="short">
-            <div className="short-screen"><span className="label">Why<br />Specialty<br />Wins</span><div className="play short-play"></div></div>
-            <div className="short-cap">Why ranking for “mini split” beats ranking for “AC repair.”</div>
-          </article>
-          <article className="short">
-            <div className="short-screen"><span className="label">The<br />Company<br />Brain</span><div className="play short-play"></div></div>
-            <div className="short-cap">Asking my own system questions about my own jobs.</div>
-          </article>
-        </div>
-
-        <Band variant="mint">
-          <div className="wrap">
-            <ChapterCard eyebrow={<>Updated Weekly</>} title={<>Market Availability</>} subtitle={<>Posted honestly, whether or not it helps me.</>} />
-
-            <div className="avail">
-              <div className="avail-head util">The Policy, Plainly</div>
-              <div className="avail-policy">
-                <p><b>Right now it's one contractor per metro.</b> Not five, not three. One. In metros over a million I'll occasionally consider a second, decided case by case.</p>
-                <p>I'd rather grow slowly and have this work than fill a map and have it not. Every market I open, I have to actually serve — content, buildout, and my own attention. That's the real limit.</p>
-                <p><b>Here's the part most people wouldn't tell you: it won't stay at one.</b> Every market has a cap and I can't tell you what it is until I've worked that market and seen what it produces. A metro of 500,000 might eventually hold two. A large one might hold more. Whether that's six months out or a year, I don't know yet — and I'm not going to invent a number to make this sale easier.</p>
-                <p><b>What I can tell you is what being first is worth,</b> because in search it's not a courtesy. It's a compounding head start:</p>
-                <ul className="firstmover">
-                  <li><b>A year of content the next guy doesn't have.</b> Rankings are earned over time. The second contractor into your market starts at zero against pages that have been building authority the entire time.</li>
-                  <li><b>Your jobs are the proof.</b> Project pages, photos, and reviews accumulate under your name. That library is not transferable and not replicable.</li>
-                  <li><b>Your founding rate is locked.</b> When a market opens further, later partners pay more. Permanently.</li>
-                  <li><b>You shape it.</b> The system gets built around how the early partners actually work.</li>
-                </ul>
-                <p>[ DECIDE: state your minimum commitment here — e.g. sole partner for the first twelve months, and written notice before any additional slot opens in your market. ]</p>
-              </div>
-              <div className="avail-head util" style={{ borderTop: "var(--rule) solid var(--ink)" }}>Current Status</div>
-              <div className="avail-list">
-                <div className="avail-row"><span>Dallas&ndash;Fort Worth, TX</span><i className="st st-closed">Filled</i></div>
-                <div className="avail-row"><span>[ Metro ]</span><i className="st st-wait">Waiting List</i></div>
-                <div className="avail-row"><span>[ Metro ]</span><i className="st st-wait">Waiting List</i></div>
-                <div className="avail-row"><span>[ Metro ]</span><i className="st st-open">Open</i></div>
-                <div className="avail-row"><span>[ Metro ]</span><i className="st st-open">Open</i></div>
-                <div className="avail-row"><span>Everywhere else</span><i className="st st-open">Open</i></div>
-              </div>
-              <div className="avail-foot util">Last updated [ Month DD, YYYY ]</div>
-            </div>
-            <p className="reel-note">If your market shows a waiting list, join it anyway. Lists move, and I'll tell you where you stand.</p>
-          </div>
-        </Band>
-      
-        <div className="closing">
-          <span className="util">If You're Still Reading</span>
-          <h2 className="display deco-sm" style={{ marginTop: "14px" }}>Markets Fill Once, Then They're Closed</h2>
-          <p className="block" style={{ fontStyle: "italic" }}>Trade-OS is in private beta, so signups are closed for now. Get on the waitlist with a few details about your company. When your market opens I'll reach out myself, and if it's not a fit I'll tell you in a sentence.</p>
-          <Button to="/apply" variant="coral">Join The Waitlist</Button>
-          <p className="btn-note">Already a Trade-OS customer? <a href="https://app.trade-os.pro">Sign in here</a>.</p>
-        </div>
+      </section>
     </main>
   );
 }
