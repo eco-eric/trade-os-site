@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChapterCard } from "@/components/trade/ChapterCard";
+import { createFileRoute } from "@tanstack/react-router";
 
 // DRAFT. Eric is finalizing this policy. Before submitting the Google OAuth app
 // for brand verification: confirm the legal entity name, the contact address,
@@ -10,12 +9,13 @@ const CONTACT_EMAIL = "privacy@trade-os.pro";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Trade OS" },
+      { title: "Privacy policy · Trade OS" },
       {
         name: "description",
-        content: "How Trade-OS collects, uses, and protects information, including data received through Google Sign-In.",
+        content:
+          "How Trade OS collects, uses, and protects information, including data received through Google Sign-In.",
       },
-      { property: "og:title", content: "Privacy Policy — Trade OS" },
+      { property: "og:title", content: "Privacy policy · Trade OS" },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -26,21 +26,21 @@ function Privacy() {
   return (
     <main>
       <div className="wrap">
-        <ChapterCard
-          eyebrow={<>The Fine Print</>}
-          title={<>Privacy Policy</>}
-          subtitle={<>Effective {EFFECTIVE_DATE}</>}
-        />
+        <div className="page-head">
+          <span className="mono kick">The fine print</span>
+          <h1>Privacy policy</h1>
+          <p>Effective {EFFECTIVE_DATE}</p>
+        </div>
 
         <p className="draft-note">
-          <b>Draft.</b> Trade-OS is in private beta and this policy is being finalized. The final
+          <b>Draft.</b> Trade OS is in private beta and this policy is being finalized. The final
           version will replace this one at the same address.
         </p>
 
         <div className="legal">
           <p>
-            This policy explains how Trade-OS (“Trade-OS”, “we”, “us”) collects, uses, and protects
-            information when you visit trade-os.pro, join the waitlist, or use the Trade-OS
+            This policy explains how Trade OS (“Trade OS”, “we”, “us”) collects, uses, and protects
+            information when you visit trade-os.pro, join the waitlist, or use the Trade OS
             application at app.trade-os.pro (together, the “Service”).
           </p>
 
@@ -75,8 +75,11 @@ function Privacy() {
             Calendar, or contacts.
           </p>
           <p>
-            Trade-OS’s use and transfer of information received from Google APIs adheres to the{" "}
-            <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">
+            Trade OS’s use and transfer of information received from Google APIs adheres to the{" "}
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              rel="noopener"
+            >
               Google API Services User Data Policy
             </a>
             , including the Limited Use requirements. We do not sell Google user data, do not use it
@@ -96,8 +99,8 @@ function Privacy() {
           <p>
             We rely on a small number of providers to run the Service, such as hosting (Vercel),
             database and authentication (Supabase), DNS and security (Cloudflare), and AI model
-            providers for AI features. They process data on our behalf and only as needed to
-            provide their services to us.
+            providers for AI features. They process data on our behalf and only as needed to provide
+            their services to us.
           </p>
 
           <h3>Data Retention And Deletion</h3>
@@ -127,10 +130,6 @@ function Privacy() {
           <h3>Contact</h3>
           <p>
             Questions or requests: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-          </p>
-
-          <p style={{ marginTop: "30px" }}>
-            <Link to="/">Back to the home page</Link>
           </p>
         </div>
       </div>
