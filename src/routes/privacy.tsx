@@ -155,11 +155,32 @@ function Privacy() {
             health details in them.
           </p>
           <p>
-            <b>Who can see them today.</b> Your own chat list shows only to you. Your company’s
-            owner and admins can also open the record of conversations with Bach, and the owner can
-            see Tech help questions and answers, so they are not private from them. Coworkers can
-            see what you ask in a group chat, what you save to a job, and records you have Bach add
-            or change.
+            <b>Private by default.</b> When you talk to Bach on your own and the chat is not about a
+            job, the conversation is shown only to you. Your company’s owner, admins and coworkers
+            can’t open it in the app.
+          </p>
+          <p>
+            <b>What others at your company can see,</b> based on their role:
+          </p>
+          <ul>
+            <li>
+              your chats with Bach about a job, from the point the job is tagged or opened. Bach
+              labels these chats before you type. Prices and customer contact details are shown only
+              to people whose role allows them
+            </li>
+            <li>
+              questions and answers in a group chat, job chat or team call, and anything you choose
+              to share or save to a job, including Tech help questions about a job
+            </li>
+            <li>
+              records you ask Bach to add or change, and a log of the actions Bach took, without the
+              words of your private chats
+            </li>
+            <li>totals, such as how many questions your company asked and what they cost</li>
+          </ul>
+          <p>
+            <b>Stored, not secret.</b> Private chats are still stored with your company’s records,
+            so don’t expect them to be confidential in every situation.
           </p>
           <p>
             <b>When we may open or hand over a conversation:</b>
