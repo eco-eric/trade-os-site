@@ -1,20 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChapterCard } from "@/components/trade/ChapterCard";
 import { Ornament } from "@/components/trade/Ornament";
 import { Button } from "@/components/trade/Button";
 import { Band } from "@/components/trade/Band";
 import { VideoSlot } from "@/components/trade/VideoSlot";
-
-const APPS = [
-  { name: "Trade OS CRM", text: "Customers, jobs, and estimates in one place. The home base every other app connects to." },
-  { name: "Bach, The AI Assistant", text: "Talk to it and it runs the other apps for you, from setting up connections to building estimates." },
-  { name: "WorkEdge Pro", text: "Field jobs and equipment, with a shared library of manuals and submittals so nobody uploads the same file twice." },
-  { name: "OttoPay", text: "Invoices, payments, and the company's books." },
-  { name: "RhoeFlow", text: "Load calculations, duct design, and homeowner reports." },
-  { name: "Trade OS Messaging", text: "Team chat with English and Spanish translation, plus business calls and texts logged to the CRM." },
-  { name: "Trade OS Email", text: "Gmail inside Trade OS, so important emails are sent and tracked from the CRM." },
-  { name: "Trade OS Phone App", text: "The office tools on an iPhone, plus a tech app that pulls up the job's equipment and saves troubleshooting to the job." },
-];
+import { APPS } from "@/lib/apps";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -83,12 +73,16 @@ function Home() {
 
           <div className="apps">
             {APPS.map((app, i) => (
-              <div className="app-card" key={app.name}>
+              <Link className="app-card app-card--link" key={app.slug} to="/apps/$slug" params={{ slug: app.slug }}>
                 <span className="util app-no">{String(i + 1).padStart(2, "0")}</span>
                 <b className="display">{app.name}</b>
-                <p>{app.text}</p>
-              </div>
+                <p>{app.short}</p>
+              </Link>
             ))}
+          </div>
+
+          <div className="center-cta">
+            <Button to="/how-it-connects">See How They Connect</Button>
           </div>
 
           <Ornament />
