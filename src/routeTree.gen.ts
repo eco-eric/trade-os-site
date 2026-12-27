@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WhoRouteImport } from './routes/who'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ProofRouteImport } from './routes/proof'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const WhoRoute = WhoRouteImport.update({
   id: '/who',
   path: '/who',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProofRoute = ProofRouteImport.update({
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
+  '/terms': typeof TermsRoute
   '/who': typeof WhoRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
+  '/terms': typeof TermsRoute
   '/who': typeof WhoRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
+  '/terms': typeof TermsRoute
   '/who': typeof WhoRoute
 }
 export interface FileRouteTypes {
@@ -90,9 +99,18 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/proof'
+    | '/terms'
     | '/who'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/included' | '/pricing' | '/privacy' | '/proof' | '/who'
+  to:
+    | '/'
+    | '/apply'
+    | '/included'
+    | '/pricing'
+    | '/privacy'
+    | '/proof'
+    | '/terms'
+    | '/who'
   id:
     | '__root__'
     | '/'
@@ -101,6 +119,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/proof'
+    | '/terms'
     | '/who'
   fileRoutesById: FileRoutesById
 }
@@ -111,6 +130,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProofRoute: typeof ProofRoute
+  TermsRoute: typeof TermsRoute
   WhoRoute: typeof WhoRoute
 }
 
@@ -121,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/who'
       fullPath: '/who'
       preLoaderRoute: typeof WhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proof': {
@@ -175,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProofRoute: ProofRoute,
+  TermsRoute: TermsRoute,
   WhoRoute: WhoRoute,
 }
 export const routeTree = rootRouteImport

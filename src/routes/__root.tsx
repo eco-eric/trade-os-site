@@ -70,6 +70,7 @@ function Footer() {
           <a href="/#how">How it works</a>
           <a href="/#apps">Apps</a>
           <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
           <Link to="/apply">Waitlist</Link>
           <a href="https://app.trade-os.pro">Sign in</a>
         </span>
