@@ -263,7 +263,7 @@ function Privacy() {
             <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a> from the address you use with us. If
             you don’t, email us and tell us how to find you. Someone you choose in writing can ask
             for you. We confirm it’s you and answer within 45 days. We won’t treat you differently
-            for asking.
+            for asking. <Link to="/delete-account">How to delete your account</Link> has the steps.
           </p>
           <p>
             If the information belongs to a company’s account, that company decides. We send your
