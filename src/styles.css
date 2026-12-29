@@ -193,6 +193,7 @@ textarea.in{min-height:110px;resize:vertical}
 .legal b{color:var(--tx)}
 .legal p{margin:0 0 14px}
 .legal ul{margin:0 0 14px;padding-left:22px;list-style:disc}
+.legal ol{margin:0 0 14px;padding-left:22px;list-style:decimal}
 .legal li{margin-bottom:6px}
 .legal a{color:var(--cu2);border-bottom:1px solid currentColor}
 .notfound{padding:80px 0 120px;text-align:center}
