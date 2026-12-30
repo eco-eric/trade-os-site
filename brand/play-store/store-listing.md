@@ -2,7 +2,7 @@
 
 **App name:** Trade OS
 
-**Short description:** The operating system for your trade business: jobs, crew, messages and more.
+**Short description:** The operating system for your trade business: jobs, crew, messages, AI agents.
 
 **Full description:**
 
@@ -16,7 +16,7 @@ WHAT IT RUNS
 • Photos: job photos saved with the job they belong to
 • Estimates and invoices: what was quoted, sent and paid, for the people allowed to see it
 • Approvals: say yes or hold what is waiting on you
-• Bach: the AI assistant that knows your company's records
+• Bach and your AI team: AI agents that know your company's records
 
 IN THE FIELD
 • See your job now, your next job and the rest of your day
@@ -29,8 +29,8 @@ IN THE OFFICE
 • Look up customers, addresses and jobs
 • Move a job to its next stage from your phone
 
-ASK BACH
-Ask about a job, a customer, the schedule or a piece of equipment, by typing or talking. Bach checks your company's records and asks before it does the things your company wants approved. AI can make mistakes, so check important answers.
+BACH AND YOUR AI TEAM
+Bach is the AI you talk to, by typing or by voice. Behind Bach is a team of AI agents, each with its own job: Dispatcher, Front Desk, Librarian, Equipment Manager and Finance. They look things up in your company's records, draft the work and bring it to you. They ask before doing the things your company wants approved. AI can make mistakes, so check important answers.
 
 APPS THAT WORK TOGETHER
 We don't cram everything into one crowded screen. Trade OS ties together focused apps, so each person gets the tools their job needs. Messages, photos, and estimates and invoices run in companion apps, and what you see depends on your role, your plan and the apps your company uses.
