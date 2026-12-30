@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-import { useRef, useState, type ReactNode } from "react";
+import { type CSSProperties, useRef, useState, type ReactNode } from "react";
 import storyCss from "../stories.css?url";
 
 const apps = [
@@ -266,6 +266,104 @@ function Story({
     </section>
   );
 }
+const circuits = [
+  [
+    "connect",
+    "Connect",
+    "Team chat, calls and texts",
+    "#4EA8FF",
+    "M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5zM9 11h7M9 14h4",
+  ],
+  [
+    "workedge",
+    "WorkEdge Pro",
+    "Job photos, video and reports",
+    "#F2C14E",
+    "M3 8h4l2-3h6l2 3h4v11H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",
+  ],
+  [
+    "social",
+    "Social Studio",
+    "Finished jobs become posts",
+    "#E879A6",
+    "M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 11l6-4M9 13l6 4",
+  ],
+  [
+    "ottopay",
+    "OttoPay",
+    "Estimates, invoices, payments",
+    "#43D17A",
+    "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+  ],
+  [
+    "hvac",
+    "RhoeFlow",
+    "HVAC load and duct design",
+    "#6FD3D3",
+    "M4 20V9l8-6 8 6v11zM8 14q2-2 4 0t4 0",
+  ],
+] as const;
+
+/** How the apps connect, with Trade OS in the center. */
+function HowItConnects() {
+  return (
+    <section className="wrap connects" aria-labelledby="connects-title">
+      <h2 id="connects-title">The operating system for your trade business</h2>
+      <p>Each app does one job well. Trade OS ties them together.</p>
+      <div className="circuit">
+        <div className="core">
+          <img src="/mark.svg" width="88" height="88" alt="" />
+          <h3>
+            Trade <b>OS</b>
+          </h3>
+          <div className="cc">Central command</div>
+          <ul>
+            <li>Jobs</li>
+            <li>Schedule</li>
+            <li>Crew</li>
+            <li>Customers</li>
+          </ul>
+        </div>
+        {circuits.map(([id, name, what, color, icon], i) => (
+          <a
+            key={id}
+            href={"#" + id}
+            className={i > 2 ? "leg r" : "leg"}
+            style={
+              { "--c": color, "--row": i > 2 ? (i - 3) * 2 + 2 : i * 2 + 1 } as CSSProperties
+            }
+          >
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            <div>
+              <div className="n">{name}</div>
+              <div className="w">{what}</div>
+            </div>
+          </a>
+        ))}
+        <a href="#bach" className="ai-team">
+          <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+            <path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+          </svg>
+          <div>
+            <div className="n">Bach and your AI team</div>
+            <div className="w">
+              They do the legwork. You approve what matters.
+            </div>
+          </div>
+          <ul>
+            <li>Dispatcher</li>
+            <li>Front Desk</li>
+            <li>Librarian</li>
+            <li>Equipment</li>
+            <li>Finance</li>
+          </ul>
+        </a>
+      </div>
+    </section>
+  );
+}
 function Home() {
   return (
     <main className="stories">
@@ -306,6 +404,7 @@ function Home() {
           <span>HVAC first</span>
         </div>
       </div>
+      <HowItConnects />
       <section className="cinema" id="how">
         <img
           loading="lazy"
